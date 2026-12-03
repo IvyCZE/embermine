@@ -36,6 +36,21 @@ class BuildInfoTests(TempDirTestCase):
         self.assertEqual(info["embermine_version"], "159.0-dev.7")
         self.assertEqual(info["geckoview_version"], "159.0.20261022150525")
 
+    def test_dot_release_geckoview_version_drops_patch_digit(self) -> None:
+        info = build_info.build_info(
+            firefox_version="161.0.1",
+            embermine_version="161.0.1",
+            version_code_base="16100011",
+            tag="FIREFOX-ANDROID_161_0_1_RELEASE",
+            sha="33d56988",
+            buildid="20261130185826",
+            signing="owner",
+            applied=["0000-build-infra.patch", "0001-branding.patch"],
+            patch_dir=self.patches,
+        )
+        self.assertEqual(info["version"], "161.0.1")
+        self.assertEqual(info["geckoview_version"], "161.0.20261130185826")
+
     def test_rejects_applied_list_that_differs_from_patch_dir(self) -> None:
         for applied in (["0000-build-infra.patch"], ["0001-branding.patch", "0000-build-infra.patch"]):
             with self.subTest(applied=applied), self.assertRaises(build_info.BuildInfoError):

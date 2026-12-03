@@ -77,6 +77,20 @@ class NotesTests(unittest.TestCase):
         self.assertIn("embermine-159.0-x86_64.apk", text)
         self.assertNotIn("rebuild", text.lower())
 
+    def test_release_notes_for_a_dot_release_use_major_minor_geckoview_version(self) -> None:
+        text = n.render_notes(
+            firefox_version="161.0.1",
+            embermine_version="161.0.1",
+            tag="FIREFOX-ANDROID_161_0_1_RELEASE",
+            sha="33d569888c777e03a147c8318550602589eca55d",
+            buildid="20261130185826",
+            rebuild=None,
+            changes=[("0042-example.patch", "Add the first paragraph.")],
+        )
+        self.assertIn("Based on Firefox 161.0.1 for Android.", text)
+        self.assertIn("GeckoView `161.0.20261130185826`.", text)
+        self.assertIn("https://www.firefox.com/en-US/firefox/android/161.0.1/releasenotes/", text)
+
     def test_release_notes_for_a_rebuild_say_it_is_the_same_firefox_version(self) -> None:
         text = n.render_notes(
             firefox_version="159.0",

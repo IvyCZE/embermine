@@ -88,12 +88,13 @@ def render_notes(
     if not changes:
         raise NotesError("release notes need at least one Embermine change")
     ver.parse_firefox_version(firefox_version)
+    gv = ver.geckoview_version(firefox_version, buildid)
     release_tag = naming.release_tag(embermine_version)
     lines = [
         f"# {naming.release_title(embermine_version)}",
         "",
         f"Based on Firefox {firefox_version} for Android. Mozilla tag `{tag}`, commit `{sha[:12]}`, "
-        f"GeckoView `{firefox_version}.{buildid}`.",
+        f"GeckoView `{gv}`.",
         "",
         f"Mozilla release notes for Firefox {firefox_version}: {mozilla_release_notes_url(firefox_version)}",
         "",

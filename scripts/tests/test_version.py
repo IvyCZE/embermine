@@ -19,6 +19,11 @@ class ParseFirefoxVersionTests(unittest.TestCase):
             with self.subTest(bad=bad), self.assertRaises(v.VersionError):
                 v.parse_firefox_version(bad)
 
+    def test_geckoview_version_drops_patch_digit(self) -> None:
+        self.assertEqual(v.geckoview_version("161.0", "20261118180411"), "161.0.20261118180411")
+        self.assertEqual(v.geckoview_version("161.0.1", "20261130185826"), "161.0.20261130185826")
+        self.assertEqual(v.geckoview_version("158.1.2", "20261021001945"), "158.1.20261021001945")
+
 
 class EmbermineVersionTests(unittest.TestCase):
     def test_release(self) -> None:

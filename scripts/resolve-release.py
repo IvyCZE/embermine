@@ -26,9 +26,12 @@ TASKCLUSTER_TASK = TASKCLUSTER + "/queue/v1/task/{task_id}"
 TASKCLUSTER_BUILDHUB = TASKCLUSTER + "/queue/v1/task/{task_id}/artifacts/public/build/buildhub.json"
 MAVEN_GECKOVIEW = "https://maven.mozilla.org/maven2/org/mozilla/geckoview/geckoview-omni"
 
-_VERSION_RE = re.compile(r"^\d{1,3}\.\d{1,2}(\.\d{1,2})?$")
 _BUILDID_RE = re.compile(r"^\d{14}$")
 _REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+
+from scripts.version import VersionError, geckoview_version, parse_firefox_version
 
 
 class ResolveError(RuntimeError):
@@ -137,7 +140,10 @@ def geckoview_buildid(sha: str, http: Http, cross_check: bool = False) -> str:
 
 
 def maven_pom_url(version: str, buildid: str) -> str:
-    gv = f"{version}.{buildid}"
+    try:
+        gv = geckoview_version(version, buildid)
+    except VersionError as e:
+        raise ResolveError(str(e)) from e
     return f"{MAVEN_GECKOVIEW}/{gv}/geckoview-omni-{gv}.pom"
 
 
@@ -154,8 +160,10 @@ def resolve(
     http: Http,
     cross_check: bool = False,
 ) -> dict[str, str]:
-    if not _VERSION_RE.match(version):
-        raise ResolveError(f"unsupported Firefox version {version!r}")
+    try:
+        parse_firefox_version(version)
+    except VersionError as e:
+        raise ResolveError(str(e)) from e
     tag, sha = find_tag(version, ls_remote)
     buildid = geckoview_buildid(sha, http, cross_check)
     check_maven(version, buildid, http)
@@ -164,7 +172,7 @@ def resolve(
         "tag": tag,
         "sha": sha,
         "buildid": buildid,
-        "geckoview_version": f"{version}.{buildid}",
+        "geckoview_version": geckoview_version(version, buildid),
     }
 
 

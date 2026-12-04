@@ -154,6 +154,13 @@ class MavenTests(unittest.TestCase):
             "159.0.20261022150525/geckoview-omni-159.0.20261022150525.pom",
         )
 
+    def test_pom_url_for_dot_release_drops_patch_digit(self) -> None:
+        self.assertEqual(
+            rr.maven_pom_url("161.0.1", "20261130185826"),
+            "https://maven.mozilla.org/maven2/org/mozilla/geckoview/geckoview-omni/"
+            "161.0.20261130185826/geckoview-omni-161.0.20261130185826.pom",
+        )
+
     def test_missing_pom_is_an_error(self) -> None:
         with self.assertRaisesRegex(rr.ResolveError, "Maven"):
             rr.check_maven("159.0", "20261022150525", FakeHttp({}))
@@ -186,6 +193,23 @@ class ResolveTests(unittest.TestCase):
                 "sha": SHA,
                 "buildid": "20261022150525",
                 "geckoview_version": "159.0.20261022150525",
+            },
+        )
+
+    def test_dot_release_resolution_uses_major_minor_geckoview_artifact(self) -> None:
+        result = rr.resolve(
+            "161.0.1",
+            lambda tag: SHA if tag == "FIREFOX-ANDROID_161_0_1_RELEASE" else None,
+            self._http("161.0.1", "20261130185826"),
+        )
+        self.assertEqual(
+            result,
+            {
+                "version": "161.0.1",
+                "tag": "FIREFOX-ANDROID_161_0_1_RELEASE",
+                "sha": SHA,
+                "buildid": "20261130185826",
+                "geckoview_version": "161.0.20261130185826",
             },
         )
 

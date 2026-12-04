@@ -11,6 +11,11 @@ from pathlib import Path
 from typing import Optional
 
 _REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+
+from scripts.version import geckoview_version
+
 _SUBJECT_RE = re.compile(r"^Subject: \[PATCH\] (.*)$", re.MULTILINE)
 
 
@@ -59,7 +64,7 @@ def build_info(
         "tag": tag,
         "sha": sha,
         "buildid": buildid,
-        "geckoview_version": f"{firefox_version}.{buildid}",
+        "geckoview_version": geckoview_version(firefox_version, buildid),
         "signing": signing,
         "embermine_commit": embermine_commit,
         "run_number": run_number,

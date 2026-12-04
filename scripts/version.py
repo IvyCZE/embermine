@@ -40,6 +40,12 @@ def parse_firefox_version(text: str) -> tuple[int, int, int]:
     return int(m.group(1)), int(m.group(2)), int(m.group(3) or 0)
 
 
+def geckoview_version(firefox_version: str, buildid: str) -> str:
+    """Mozilla publishes GeckoView Maven artifacts as MAJOR.MINOR.BUILDID, omitting any dot-release patch digit."""
+    major, minor, _ = parse_firefox_version(firefox_version)
+    return f"{major}.{minor}.{buildid}"
+
+
 def _check_rebuild(n: int) -> int:
     if not MIN_REBUILD <= n <= MAX_REBUILD:
         raise VersionError(

@@ -84,6 +84,8 @@ KIT_DRAWABLES = (
     "illustration_fox_box_inside_light",
     "fox_ai_on_state",
     "fox_exclamation_alert",
+    "fox_expressive_face_tail",
+    "kit_sign_in_promo",
     "expressive_firefox",
     "ic_firefox",
 )

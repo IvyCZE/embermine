@@ -128,6 +128,10 @@ class OutputTest(unittest.TestCase):
         for name in ("toolbar_top_active", "toolbar_bottom_inactive", "background", "set_to_default", "widget"):
             self.assertFalse(any(rel.endswith(f"nova_onboarding_{name}.xml") for rel in self.outputs), name)
 
+    def test_settings_sign_in_promo_and_sports_error_fox_illustrations_are_replaced(self):
+        for name in ("kit_sign_in_promo", "fox_expressive_face_tail"):
+            self._output(f"drawable/{name}.xml")
+
     def test_xml_outputs_parse_and_json_outputs_load(self):
         for rel, text in self.outputs.items():
             if rel.endswith(".json"):

@@ -44,10 +44,10 @@ index 27295afc9a5f62f0c27355a254496d8554e00295..49201ae1557fc9eba3b2fa0acdbb3201
          }
      }
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/HomeActivity.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/HomeActivity.kt
-index 1b9594db6fe01700516aecbc138655eeb694b959..8f600f42563bf3f9d83438d4dc96560d43ceacd6 100644
+index 8e6991669a049b16f1ccdccbc31805594dfe063c..a5de17cfc6ac68c7c8dea6cbd5b6c1f8452f24fb 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/HomeActivity.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/HomeActivity.kt
-@@ -142,6 +142,7 @@ import org.mozilla.fenix.debugsettings.ui.FenixOverlay
+@@ -143,6 +143,7 @@ import org.mozilla.fenix.debugsettings.ui.FenixOverlay
  import org.mozilla.fenix.downloads.DownloadSnackbar
  import org.mozilla.fenix.e2e.EdgeToEdgeFragmentLifecycleCallbacks
  import org.mozilla.fenix.embermine.settingsBackNavigationShape
@@ -55,7 +55,7 @@ index 1b9594db6fe01700516aecbc138655eeb694b959..8f600f42563bf3f9d83438d4dc96560d
  import org.mozilla.fenix.experiments.ResearchSurfaceDialogFragment
  import org.mozilla.fenix.experiments.UninstallSurveyManager
  import org.mozilla.fenix.ext.alreadyOnDestination
-@@ -854,6 +855,12 @@ open class HomeActivity : LocaleAwareAppCompatActivity(), NavHostActivity, Crash
+@@ -871,6 +872,12 @@ open class HomeActivity : LocaleAwareAppCompatActivity(), NavHostActivity, Crash
              }
          }
  
@@ -69,10 +69,10 @@ index 1b9594db6fe01700516aecbc138655eeb694b959..8f600f42563bf3f9d83438d4dc96560d
              if (components.settings.checkIfFenixIsDefaultBrowserOnAppResume()) {
                  if (components.appStore.state.wasNativeDefaultBrowserPromptShown) {
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/UseCases.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/UseCases.kt
-index 1e2eaefce7eb8b32f534bea6e17f651f2aceaf05..6d8f51af263eb0f2d77ebea9337589365a704b2b 100644
+index 65c8cd76a5a5bab38f45e6fef6441a685ff0a374..45f23cf8abf82902a696e8e54bc60dd703aaf6c4 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/UseCases.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/UseCases.kt
-@@ -42,6 +42,7 @@ import org.mozilla.fenix.components.share.DefaultShareSheetLauncher
+@@ -43,6 +43,7 @@ import org.mozilla.fenix.components.share.DefaultShareSheetLauncher
  import org.mozilla.fenix.components.share.ShareSheetLauncher
  import org.mozilla.fenix.components.usecases.FenixBrowserUseCases
  import org.mozilla.fenix.components.usecases.ShareUseCases
@@ -80,7 +80,7 @@ index 1e2eaefce7eb8b32f534bea6e17f651f2aceaf05..6d8f51af263eb0f2d77ebea933758936
  import org.mozilla.fenix.ext.components
  import org.mozilla.fenix.home.mars.MARSUseCases
  import org.mozilla.fenix.pbmlock.PrivateBrowsingLockUseCases
-@@ -144,6 +145,12 @@ class UseCases(
+@@ -145,6 +146,12 @@ class UseCases(
              rootStorageDirectory,
              currentLocale,
              getDisplaySize = { displaySize(context) },
@@ -495,10 +495,10 @@ index 0000000000000000000000000000000000000000..93e27278605897a9ceb7af147826ed22
 +    }
 +}
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/HomeFragment.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/HomeFragment.kt
-index e0188e39be22569076e600ef3370ca535e0bcf5b..5fbbecd19f1151d65a4aadbbb8f110e99744cb34 100644
+index 9ea2f90b35deae5d3d160d4e8a669d3ce3b00157..83d5116403dc2a1f7082ef095025d937494ecd81 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/HomeFragment.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/HomeFragment.kt
-@@ -1086,6 +1086,8 @@ class HomeFragment : Fragment(), UserInteractionHandler, OnLongPressedListener {
+@@ -1110,6 +1110,8 @@ class HomeFragment : Fragment(), UserInteractionHandler, OnLongPressedListener {
          // Tabs will not be shown as selected on the homepage when Homepage as a New Tab is not
          // enabled.
          val isSelectDisabled = !requireComponents.settings.enableHomepageAsNewTab
@@ -507,7 +507,7 @@ index e0188e39be22569076e600ef3370ca535e0bcf5b..5fbbecd19f1151d65a4aadbbb8f110e9
          // Tab strip doesn't show its background when displayed over edge to edge wallpaper.
          val isOverEdgeToEdgeWallpaper =
              requireComponents.appStore.observeAsComposableState { isOverUniversalEdgeToEdgeWallpaper(it) }.value
-@@ -1094,7 +1096,7 @@ class HomeFragment : Fragment(), UserInteractionHandler, OnLongPressedListener {
+@@ -1118,7 +1120,7 @@ class HomeFragment : Fragment(), UserInteractionHandler, OnLongPressedListener {
              TabStrip(
                  isSelectDisabled = isSelectDisabled,
                  showTabCounterButton = false,
@@ -682,7 +682,7 @@ index a9df63d6b47f24cb329b52abf79588c8c9127194..d303030ff722b6c601c0c40fb2d1f6ce
  
          DropdownMenu(
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/toolbar/HomeToolbarComposable.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/toolbar/HomeToolbarComposable.kt
-index f5cd496dca085f547d751251fb2c1f2c854c4589..b591af1c6a27eb0aea581ab0988aefc6bf59fdfb 100644
+index 99a74bff04b9f9a3d20db8f60936303c46ae99f4..5134495849afe2c9cdf8c5a07efafe23dc78b3ea 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/toolbar/HomeToolbarComposable.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/toolbar/HomeToolbarComposable.kt
 @@ -13,6 +13,7 @@ import androidx.compose.animation.core.Easing
@@ -865,10 +865,10 @@ index 0cd63fdd858f76f889465cb093f4ab1d7db549c3..7ceeaacc826fabe677a57540042438bc
      }
      val border =
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/utils/Settings.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/utils/Settings.kt
-index 9cbe20624eb289f8fc1b3dfa6400351c90f53a3b..0ec48796c372df3f1476835d6335f54713abf9a6 100644
+index 4b1182700e6ca9d49667af614f0677d35db83e39..26a93777fc8868a5e6127afe6cd46924bd213dce 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/utils/Settings.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/utils/Settings.kt
-@@ -57,6 +57,7 @@ import org.mozilla.fenix.components.toolbar.ToolbarPosition
+@@ -58,6 +58,7 @@ import org.mozilla.fenix.components.toolbar.ToolbarPosition
  import org.mozilla.fenix.crashes.crashReportOption
  import org.mozilla.fenix.debugsettings.addresses.EmptyAddressesDebugRegionRepository
  import org.mozilla.fenix.debugsettings.addresses.SharedPrefsAddressesDebugRegionRepository
@@ -876,7 +876,7 @@ index 9cbe20624eb289f8fc1b3dfa6400351c90f53a3b..0ec48796c372df3f1476835d6335f547
  import org.mozilla.fenix.ext.TALL_SCREEN_HEIGHT_DP
  import org.mozilla.fenix.ext.WIDE_SCREEN_WIDTH_DP
  import org.mozilla.fenix.ext.components
-@@ -76,7 +77,6 @@ import org.mozilla.fenix.settings.sitepermissions.AUTOPLAY_BLOCK_ALL
+@@ -77,7 +78,6 @@ import org.mozilla.fenix.settings.sitepermissions.AUTOPLAY_BLOCK_ALL
  import org.mozilla.fenix.settings.sitepermissions.AUTOPLAY_BLOCK_AUDIBLE
  import org.mozilla.fenix.tabstray.DefaultTabManagementFeatureHelper
  import org.mozilla.fenix.termsofuse.TOU_VERSION
@@ -884,7 +884,7 @@ index 9cbe20624eb289f8fc1b3dfa6400351c90f53a3b..0ec48796c372df3f1476835d6335f547
  
  private const val AUTOPLAY_USER_SETTING = "AUTOPLAY_USER_SETTING"
  
-@@ -566,7 +566,7 @@ class Settings(
+@@ -577,7 +577,7 @@ class Settings(
      var currentWallpaperName by
          stringPreference(
              appContext.getPreferenceKey(R.string.pref_key_current_wallpaper),
@@ -893,7 +893,7 @@ index 9cbe20624eb289f8fc1b3dfa6400351c90f53a3b..0ec48796c372df3f1476835d6335f547
          )
  
      /**
-@@ -617,7 +617,7 @@ class Settings(
+@@ -628,7 +628,7 @@ class Settings(
      var showWallpaperOnboarding by
          booleanPreference(
              key = appContext.getPreferenceKey(R.string.pref_key_wallpapers_onboarding),
@@ -1372,7 +1372,7 @@ index 0000000000000000000000000000000000000000..16f60d3ca75194d1d5aed0ab27ae6e67
 +    }
 +}
 diff --git a/mobile/android/fenix/app/src/test/java/org/mozilla/fenix/utils/SettingsTest.kt b/mobile/android/fenix/app/src/test/java/org/mozilla/fenix/utils/SettingsTest.kt
-index f01ed3b70c366ca735af3997cdc10ccd31704326..d3f654ba0e1e5d8e8c2e2c9ff33e8969a8f3220d 100644
+index 3d980f6e58ace25aef906881ebf03954ce8b83fa..3319ef4a83f71cc41beec25acb90a10041c5b11b 100644
 --- a/mobile/android/fenix/app/src/test/java/org/mozilla/fenix/utils/SettingsTest.kt
 +++ b/mobile/android/fenix/app/src/test/java/org/mozilla/fenix/utils/SettingsTest.kt
 @@ -32,6 +32,7 @@ import org.junit.runner.RunWith

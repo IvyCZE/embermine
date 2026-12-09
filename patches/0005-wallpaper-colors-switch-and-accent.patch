@@ -16,10 +16,10 @@ The hard-coded purples that follow the accent are the QR code logo background an
 Co-authored-by: factory-droid[bot] <138933559+factory-droid[bot]@users.noreply.github.com>
 
 diff --git a/mobile/android/android-components/components/feature/downloads/src/main/java/mozilla/components/feature/downloads/AbstractFetchDownloadService.kt b/mobile/android/android-components/components/feature/downloads/src/main/java/mozilla/components/feature/downloads/AbstractFetchDownloadService.kt
-index 7a51af95894b44676082b5c10981693946205493..32d63440b92e8bdb17b8d6f109f2ed5617d589bb 100644
+index 0558dabaa333c66bd3f9cf016e76a9b036ecc844..ba4a145d8999381abfa1a5c6aac3bf70bb97b1e9 100644
 --- a/mobile/android/android-components/components/feature/downloads/src/main/java/mozilla/components/feature/downloads/AbstractFetchDownloadService.kt
 +++ b/mobile/android/android-components/components/feature/downloads/src/main/java/mozilla/components/feature/downloads/AbstractFetchDownloadService.kt
-@@ -406,9 +406,16 @@ abstract class AbstractFetchDownloadService : Service() {
+@@ -407,9 +407,16 @@ abstract class AbstractFetchDownloadService : Service() {
      /**
       * Data class for styling download notifications.
       *
@@ -38,7 +38,7 @@ index 7a51af95894b44676082b5c10981693946205493..32d63440b92e8bdb17b8d6f109f2ed56
  
      /**
       * Updates the notification state with the passed [download] data. Be aware that you need to pass [latestUIStatus]
-@@ -427,7 +434,7 @@ abstract class AbstractFetchDownloadService : Service() {
+@@ -428,7 +435,7 @@ abstract class AbstractFetchDownloadService : Service() {
                          context = context,
                          downloadState = download.state,
                          fileSizeFormatter = fileSizeFormatter,
@@ -47,7 +47,7 @@ index 7a51af95894b44676082b5c10981693946205493..32d63440b92e8bdb17b8d6f109f2ed56
                          downloadEstimator = downloadEstimator,
                      )
                  PAUSED ->
-@@ -435,14 +442,14 @@ abstract class AbstractFetchDownloadService : Service() {
+@@ -436,14 +443,14 @@ abstract class AbstractFetchDownloadService : Service() {
                          context,
                          download.state,
                          download.createdTime,
@@ -64,7 +64,7 @@ index 7a51af95894b44676082b5c10981693946205493..32d63440b92e8bdb17b8d6f109f2ed56
                      )
                  COMPLETED -> {
                      addToDownloadSystemDatabaseCompat(download.state, scope)
-@@ -450,7 +457,7 @@ abstract class AbstractFetchDownloadService : Service() {
+@@ -451,7 +458,7 @@ abstract class AbstractFetchDownloadService : Service() {
                          context = context,
                          downloadState = download.state,
                          createdTime = download.createdTime,
@@ -73,7 +73,7 @@ index 7a51af95894b44676082b5c10981693946205493..32d63440b92e8bdb17b8d6f109f2ed56
                          downloadFileUtils = downloadFileUtils,
                      )
                  }
-@@ -635,7 +642,8 @@ abstract class AbstractFetchDownloadService : Service() {
+@@ -636,7 +643,8 @@ abstract class AbstractFetchDownloadService : Service() {
                  context = context,
                  fileSizeFormatter = fileSizeFormatter,
                  notifications = downloadList,
@@ -84,10 +84,10 @@ index 7a51af95894b44676082b5c10981693946205493..32d63440b92e8bdb17b8d6f109f2ed56
  
          notificationsDelegate.notify(
 diff --git a/mobile/android/fenix/app/nimbus.fml.yaml b/mobile/android/fenix/app/nimbus.fml.yaml
-index 8ebaa678cbc3badc11d27fa42eaa01c6af4048ef..ca5204a6eec098841070dfdf56e6cdcd172a9815 100644
+index 5cc05febb160a9e50e862e9ca2a24a1082a4e8f9..7b8ac41d30dbe93931de960d6245069b939899eb 100644
 --- a/mobile/android/fenix/app/nimbus.fml.yaml
 +++ b/mobile/android/fenix/app/nimbus.fml.yaml
-@@ -669,7 +669,7 @@ features:
+@@ -673,7 +673,7 @@ features:
            Experimental: When true, bypasses device restrictions and enables use on all devices.
            May cause instability or unexpected behavior. This still requires the feature to be `enabled`.
          type: Boolean
@@ -96,7 +96,7 @@ index 8ebaa678cbc3badc11d27fa42eaa01c6af4048ef..ca5204a6eec098841070dfdf56e6cdcd
  
    homepage-as-new-tab:
      description: Enables homepage as a a new tab.
-@@ -680,6 +680,9 @@ features:
+@@ -684,6 +684,9 @@ features:
          type: Boolean
          default: false
      defaults:
@@ -106,7 +106,7 @@ index 8ebaa678cbc3badc11d27fa42eaa01c6af4048ef..ca5204a6eec098841070dfdf56e6cdcd
        - channel: nightly
          value:
            enabled: true
-@@ -1203,6 +1206,9 @@ features:
+@@ -1214,6 +1217,9 @@ features:
          type: Boolean
          default: false
      defaults:
@@ -321,10 +321,10 @@ index 0000000000000000000000000000000000000000..2701dccb1832a0aa4a1f17f0ad653ad7
 +    )
 +}
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/CustomizationFragment.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/CustomizationFragment.kt
-index bc3ea34d3c5734dfc3a510903e2e69db96888b93..869f158af37ef19e670d20acdcb49253a8ae3d3d 100644
+index b1eec0ca37cbb0fbbd3ee0684cb10a3f5e8bec72..18725a46a59bc8e8574a10bfc7ec405170d93ec7 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/CustomizationFragment.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/CustomizationFragment.kt
-@@ -119,6 +119,7 @@ class CustomizationFragment : PreferenceFragmentCompat(), SystemInsetsPaddedFrag
+@@ -124,6 +124,7 @@ class CustomizationFragment : PreferenceFragmentCompat(), SystemInsetsPaddedFrag
          bindAutoBatteryTheme()
          setupRadioGroups()
          bindHomepageSearchPosition()
@@ -332,7 +332,7 @@ index bc3ea34d3c5734dfc3a510903e2e69db96888b93..869f158af37ef19e670d20acdcb49253
          setupToolbarCategory()
          updateHomepageSearchPositionVisibility()
          setupTabStripDisplayCategory()
-@@ -233,6 +234,18 @@ class CustomizationFragment : PreferenceFragmentCompat(), SystemInsetsPaddedFrag
+@@ -238,6 +239,18 @@ class CustomizationFragment : PreferenceFragmentCompat(), SystemInsetsPaddedFrag
          )
      }
  
@@ -411,7 +411,7 @@ index 9185fef2c847bd36a461872be258da182fb564f0..9e947beb2dca3e950be67cf0b364a8bb
      val tabGroupColors: TabGroupColorPalette =
          when (theme) {
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/theme/ThemeManager.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/theme/ThemeManager.kt
-index 904191f395544c1e557c5682213cf2eb9b42391d..6665581a92df2b53ec98d53c6f0950fa45543fe2 100644
+index 6392981ab604b598c57f6e4bc9bb5066259345bf..8ac647fb1a75751dbb91bd988345149164b5a89b 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/theme/ThemeManager.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/theme/ThemeManager.kt
 @@ -26,6 +26,7 @@ import org.mozilla.fenix.HomeActivity
@@ -422,7 +422,7 @@ index 904191f395544c1e557c5682213cf2eb9b42391d..6665581a92df2b53ec98d53c6f0950fa
  
  abstract class ThemeManager {
  
-@@ -72,6 +73,7 @@ abstract class ThemeManager {
+@@ -70,6 +71,7 @@ abstract class ThemeManager {
  
      fun setActivityTheme(activity: Activity) {
          activity.setTheme(currentThemeResource)
@@ -431,10 +431,10 @@ index 904191f395544c1e557c5682213cf2eb9b42391d..6665581a92df2b53ec98d53c6f0950fa
  
      companion object {
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/utils/Settings.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/utils/Settings.kt
-index ef96fab6d52807bb1249bbcdd3918606e58fc6c6..9cbe20624eb289f8fc1b3dfa6400351c90f53a3b 100644
+index 29091b66e77350a2608cfc7b3276d44079f671a3..4b1182700e6ca9d49667af614f0677d35db83e39 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/utils/Settings.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/utils/Settings.kt
-@@ -2297,6 +2297,12 @@ class Settings(
+@@ -2305,6 +2305,12 @@ class Settings(
                      (isTabStripEligible(appContext) || FxNimbus.features.tabStrip.value().allowOnAllDevices),
          )
  
@@ -538,10 +538,10 @@ index fcce1b96472079f67617c73ab40a0fbe86af461b..84bea931e6c19df1954fbbdebb1de286
 +    <string name="embermine_preference_use_wallpaper_colors_summary" translatable="false">Accent colors follow your wallpaper. Private browsing stays purple.</string>
  </resources>
 diff --git a/mobile/android/fenix/app/src/main/res/values/preference_keys.xml b/mobile/android/fenix/app/src/main/res/values/preference_keys.xml
-index 2ad65209299422472b112d2f1b44e0494a15c4e7..ab80d047a2cca9f52f717a093934f7b754570d08 100644
+index b6d0cd332688f4ca891912b02c1f6f97bcccb515..5f3760ecfa04926b1774abd1d78e4980184c9a09 100644
 --- a/mobile/android/fenix/app/src/main/res/values/preference_keys.xml
 +++ b/mobile/android/fenix/app/src/main/res/values/preference_keys.xml
-@@ -440,6 +440,7 @@
+@@ -444,6 +444,7 @@
  
      <!-- Whether the debug menu (secret settings, secret debug info, nimbus experiments, etc.) should be enabled persistently -->
      <string name="pref_key_persistent_debug_menu" translatable="false">pref_key_persistent_debug_menu</string>

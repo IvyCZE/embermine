@@ -5,15 +5,12 @@ Subject: [PATCH] Embermine: 0006-material-shapes
 
 Add shared MaterialShapes containers for Compose icons and View toolbars,
 using 40 dp primaryContainer backgrounds and onPrimaryContainer icons.
-Restore circles and clamshells in the Firefox 161 drawer and circles for
+Use circles for drawer command items (including expanded submenus) and
+clamshells for drawer library and navigation grids, plus circles for
 connection and site-data controls in the site protection panel.
 
-Both browser drawer renderers use Circle for commands, including expanded
-submenus, and ClamShell for the library and navigation grids. Connection and
-clear-site-data icons in the site protection panel use Circle.
 Custom-tab drawer navigation uses ClamShell, and its toolbar menu and close
-actions use Sunny, including caller-provided close-button artwork. Its library and navigation rows use
-ClamShell, as do the four tab-tray selectors. Homepage shortcuts use Circle;
+actions use Sunny, including caller-provided close-button artwork. Homepage shortcuts use Circle;
 the homepage stories and private-mode buttons use Cookie12Sided.
 
 The address-bar menu uses Sunny. Only the selected tab shows a close
@@ -871,10 +868,10 @@ index 9318dbe31c7c0c4bf12b10e98d9e69aa743e6fc4..0dfff9591346277300245cff14cdd033
 +    }
 +}
 diff --git a/mobile/android/android-components/components/compose/menu/src/main/java/mozilla/components/compose/menu/ui/MenuListItemCommon.kt b/mobile/android/android-components/components/compose/menu/src/main/java/mozilla/components/compose/menu/ui/MenuListItemCommon.kt
-index 9a4217e9d4b9561adba9fd41a1eeefdff261a97b..0a555694d469f087c2bab16381b8c18637a235da 100644
+index ef280640e1f4f4ac720cefe630affaaecf6f6740..0d99126eabf4c75c8435ba9eaee817e0472cc6e1 100644
 --- a/mobile/android/android-components/components/compose/menu/src/main/java/mozilla/components/compose/menu/ui/MenuListItemCommon.kt
 +++ b/mobile/android/android-components/components/compose/menu/src/main/java/mozilla/components/compose/menu/ui/MenuListItemCommon.kt
-@@ -33,13 +33,11 @@ import androidx.compose.ui.semantics.semantics
+@@ -34,12 +34,10 @@ import androidx.compose.ui.semantics.semantics
  import androidx.compose.ui.text.style.Hyphens
  import androidx.compose.ui.text.style.TextAlign
  import androidx.compose.ui.text.style.TextOverflow
@@ -882,7 +879,6 @@ index 9a4217e9d4b9561adba9fd41a1eeefdff261a97b..0a555694d469f087c2bab16381b8c186
 -import mozilla.components.compose.base.badge.BadgedIcon
  import mozilla.components.compose.base.badge.StatusBadge
 +import mozilla.components.compose.base.embermine.EmbermineShape
- import mozilla.components.compose.base.modifier.debouncedClickable
  import mozilla.components.compose.base.text.value
  import mozilla.components.compose.base.theme.AcornTheme
 -import mozilla.components.compose.base.theme.information
@@ -917,10 +913,10 @@ index 9a4217e9d4b9561adba9fd41a1eeefdff261a97b..0a555694d469f087c2bab16381b8c186
  }
  
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/HomeActivity.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/HomeActivity.kt
-index eadd7f4c740f1858d05b95e3237e8702504ece39..1b9594db6fe01700516aecbc138655eeb694b959 100644
+index f8daa1ff303cdf3d054b5b35dd7cb17725250cad..8e6991669a049b16f1ccdccbc31805594dfe063c 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/HomeActivity.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/HomeActivity.kt
-@@ -141,6 +141,7 @@ import org.mozilla.fenix.debugsettings.gleandebugtools.DefaultGleanDebugToolsSto
+@@ -142,6 +142,7 @@ import org.mozilla.fenix.debugsettings.gleandebugtools.DefaultGleanDebugToolsSto
  import org.mozilla.fenix.debugsettings.ui.FenixOverlay
  import org.mozilla.fenix.downloads.DownloadSnackbar
  import org.mozilla.fenix.e2e.EdgeToEdgeFragmentLifecycleCallbacks
@@ -928,7 +924,7 @@ index eadd7f4c740f1858d05b95e3237e8702504ece39..1b9594db6fe01700516aecbc138655ee
  import org.mozilla.fenix.experiments.ResearchSurfaceDialogFragment
  import org.mozilla.fenix.experiments.UninstallSurveyManager
  import org.mozilla.fenix.ext.alreadyOnDestination
-@@ -1518,7 +1519,7 @@ open class HomeActivity : LocaleAwareAppCompatActivity(), NavHostActivity, Crash
+@@ -1534,7 +1535,7 @@ open class HomeActivity : LocaleAwareAppCompatActivity(), NavHostActivity, Crash
              setSupportActionBar(navigationToolbar)
              // Add ids to this that we don't want to have a toolbar back button
              setupNavigationToolbar()
@@ -937,7 +933,7 @@ index eadd7f4c740f1858d05b95e3237e8702504ece39..1b9594db6fe01700516aecbc138655ee
  
              isToolbarInflated = true
          }
-@@ -1532,6 +1533,14 @@ open class HomeActivity : LocaleAwareAppCompatActivity(), NavHostActivity, Crash
+@@ -1548,6 +1549,14 @@ open class HomeActivity : LocaleAwareAppCompatActivity(), NavHostActivity, Crash
              navHost.navController,
              AppBarConfiguration.Builder(*topLevelDestinationIds).build(),
          )
@@ -997,56 +993,8 @@ index 71907d12aeb81d5d15e87eb929966d48106abd7a..bb51a32f8581fd8b6e91be94368ebb63
                  }
              } else {
                  Spacer(modifier = Modifier.size(8.dp))
-diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/CustomTabMenu.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/CustomTabMenu.kt
-index b46dd27c45abf9d3febbf2660e9119c8b9dd60b8..df98feab47f3000c22fa0e365c4f49e711b60b64 100644
---- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/CustomTabMenu.kt
-+++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/CustomTabMenu.kt
-@@ -144,6 +144,7 @@ internal fun CustomTabMenu(
-                     onShareButtonClick = onShareButtonClick,
-                     goBackState = if (canGoBack) MenuItemState.ENABLED else MenuItemState.DISABLED,
-                     goForwardState = if (canGoForward) MenuItemState.ENABLED else MenuItemState.DISABLED,
-+                    shapedIcons = true,
-                 )
- 
-                 if (scrollState.canScrollBackward) {
-@@ -168,6 +169,7 @@ internal fun CustomTabMenu(
-                     onShareButtonClick = onShareButtonClick,
-                     goBackState = if (canGoBack) MenuItemState.ENABLED else MenuItemState.DISABLED,
-                     goForwardState = if (canGoForward) MenuItemState.ENABLED else MenuItemState.DISABLED,
-+                    shapedIcons = true,
-                 )
-             }
-         },
-diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/ExtensionsMenuItem.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/ExtensionsMenuItem.kt
-index 62b1c16dd6d919e2d9f5c22b6bcb8b49d8a38fd2..8e6d3ae8753051ee026069a0c4e73ad33c4db1c4 100644
---- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/ExtensionsMenuItem.kt
-+++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/ExtensionsMenuItem.kt
-@@ -30,6 +30,7 @@ import androidx.compose.ui.text.style.TextOverflow
- import androidx.compose.ui.tooling.preview.Preview
- import androidx.compose.ui.tooling.preview.PreviewParameter
- import androidx.compose.ui.unit.dp
-+import mozilla.components.compose.base.embermine.EmbermineShape
- import mozilla.components.compose.base.theme.ThemedValue
- import mozilla.components.compose.base.theme.ThemedValueProvider
- import mozilla.components.feature.addons.Addon
-@@ -53,6 +54,7 @@ internal fun ExtensionsMenuItem(
-     extensionsMenuItemDescription: String?,
-     pendingExtensionUpdatesDescription: String? = null,
-     onExtensionsMenuClick: () -> Unit,
-+    beforeIconShape: EmbermineShape? = null,
-     extensionSubmenu: @Composable () -> Unit,
- ) {
-     val stateDescription =
-@@ -84,6 +86,7 @@ internal fun ExtensionsMenuItem(
-             maxDescriptionLines = 1,
-             stateDescription = stateDescription,
-             beforeIconPainter = beforeIconPainter,
-+            beforeIconShape = beforeIconShape,
-             onClick = onExtensionsMenuClick,
-             descriptionState = descriptionState,
-             modifier =
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/IPProtectionMenuItem.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/IPProtectionMenuItem.kt
-index 555c32257c0e4c8fa5de2d46c6da391ec04741ad..32da802a751682a0d10cac428b7640064271275e 100644
+index bf25233fda9ef3967ddd25caa034890b3ac08f6c..349ff03062cc5fb7e9a37a4485953c72bf5d843c 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/IPProtectionMenuItem.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/IPProtectionMenuItem.kt
 @@ -34,6 +34,7 @@ import androidx.compose.ui.tooling.preview.Preview
@@ -1054,10 +1002,10 @@ index 555c32257c0e4c8fa5de2d46c6da391ec04741ad..32da802a751682a0d10cac428b764006
  import androidx.compose.ui.unit.dp
  import kotlin.math.roundToLong
 +import mozilla.components.compose.base.embermine.EmbermineShape
- import mozilla.components.compose.base.modifier.debouncedClickable
  import mozilla.components.compose.base.modifier.thenConditional
  import mozilla.components.compose.base.theme.ThemedValue
-@@ -58,12 +59,14 @@ private val MENU_ITEM_MIN_HEIGHT = 52.dp
+ import mozilla.components.compose.base.theme.ThemedValueProvider
+@@ -57,12 +58,14 @@ private val MENU_ITEM_MIN_HEIGHT = 52.dp
   * @param state The current [IPProtectionMenuState] to display.
   * @param onToggle Called when the label row is tapped to toggle IP Protection on or off.
   * @param onNavigate Called when the chevron is tapped to open the IP Protection settings screen.
@@ -1072,208 +1020,19 @@ index 555c32257c0e4c8fa5de2d46c6da391ec04741ad..32da802a751682a0d10cac428b764006
  ) {
      val statusDescription = badgeText(state.status)
      val role =
-@@ -93,6 +96,7 @@ internal fun IPProtectionMenuItem(
-         description = descriptionText(state),
+@@ -97,6 +100,7 @@ internal fun IPProtectionMenuItem(
          minHeight = MENU_ITEM_MIN_HEIGHT,
+         beforeIconTint = if (isEnabled) defaultColors.leadingIconColor else defaultColors.disabledLeadingIconColor,
          beforeIconPainter = painterResource(iconsR.drawable.mozac_ic_globe_24),
 +        beforeIconShape = beforeIconShape,
          contentPaddingListItem = PaddingValues(start = FirefoxTheme.layout.space.dynamic200),
      ) {
          Row(
-diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/LibraryMenuItem.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/LibraryMenuItem.kt
-index 2b0030de2ed51523fcc482ff615ab6395017e887..542a1dad9818f164c1acda9f442d96a8d1e3be85 100644
---- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/LibraryMenuItem.kt
-+++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/LibraryMenuItem.kt
-@@ -42,6 +42,8 @@ import androidx.compose.ui.tooling.preview.PreviewParameterProvider
- import androidx.compose.ui.unit.dp
- import mozilla.components.compose.base.badge.BADGE_SIZE_SMALL
- import mozilla.components.compose.base.badge.BadgedIcon
-+import mozilla.components.compose.base.embermine.EmbermineShape
-+import mozilla.components.compose.base.embermine.ShapedIconBackground
- import mozilla.components.compose.base.theme.information
- import mozilla.components.ui.icons.R as iconsR
- import org.mozilla.fenix.R
-@@ -57,6 +59,7 @@ import org.mozilla.fenix.theme.FirefoxTheme
-  * @param labelRes String resource ID for the label text.
-  * @param state The state of the menu item to display.
-  * @param shape The [Shape] to clip the background into.
-+ * @param iconShape Optional [EmbermineShape] drawn behind the icon.
-  * @param index The index of the item within the row.
-  * @param onClick Invoked when the user taps this item.
-  */
-@@ -68,6 +71,7 @@ fun LibraryMenuItem(
-     @StringRes labelRes: Int,
-     state: MenuItemState = MenuItemState.ENABLED,
-     shape: Shape = MaterialTheme.shapes.extraSmall,
-+    iconShape: EmbermineShape? = null,
-     index: Int = 0,
-     onClick: () -> Unit,
- ) {
-@@ -97,14 +101,19 @@ fun LibraryMenuItem(
-             horizontalAlignment = Alignment.CenterHorizontally,
-             modifier = Modifier.padding(horizontal = 4.dp, vertical = 12.dp),
-         ) {
--            BadgedIcon(
--                painter = painterResource(iconRes),
--                isHighlighted = isHighlighted,
--                size = BADGE_SIZE_SMALL,
--                contentDescription = null,
--                containerColor = MaterialTheme.colorScheme.information,
--                tint = MaterialTheme.colorScheme.onSurfaceVariant,
--            )
-+            ShapedIconBackground(
-+                shape = iconShape,
-+                defaultContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-+            ) { contentColor ->
-+                BadgedIcon(
-+                    painter = painterResource(iconRes),
-+                    isHighlighted = isHighlighted,
-+                    size = BADGE_SIZE_SMALL,
-+                    contentDescription = null,
-+                    containerColor = MaterialTheme.colorScheme.information,
-+                    tint = contentColor,
-+                )
-+            }
- 
-             Spacer(Modifier.height(4.dp))
- 
-diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/MainMenu.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/MainMenu.kt
-index 7c21920b70905b501016f9789fadebbeb90ff660..cc8c9116f589ac92240252536f155d5b3f496c4e 100644
---- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/MainMenu.kt
-+++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/MainMenu.kt
-@@ -45,6 +45,7 @@ import androidx.compose.ui.tooling.preview.Preview
- import androidx.compose.ui.tooling.preview.PreviewParameter
- import androidx.compose.ui.tooling.preview.PreviewParameterProvider
- import androidx.compose.ui.unit.dp
-+import mozilla.components.compose.base.embermine.EmbermineShape
- import mozilla.components.compose.base.theme.PreviewThemeProvider
- import mozilla.components.compose.base.theme.Theme
- import mozilla.components.compose.base.theme.ThemedValue
-@@ -213,6 +214,7 @@ fun MainMenu(
-                     onShareButtonClick = onShareButtonClick,
-                     goBackState = if (canGoBack) MenuItemState.ENABLED else MenuItemState.DISABLED,
-                     goForwardState = if (canGoForward) MenuItemState.ENABLED else MenuItemState.DISABLED,
-+                    shapedIcons = true,
-                 )
- 
-                 if (scrollState.canScrollBackward) {
-@@ -237,6 +239,7 @@ fun MainMenu(
-                     onShareButtonClick = onShareButtonClick,
-                     goBackState = if (canGoBack) MenuItemState.ENABLED else MenuItemState.DISABLED,
-                     goForwardState = if (canGoForward) MenuItemState.ENABLED else MenuItemState.DISABLED,
-+                    shapedIcons = true,
-                 )
-             }
-         },
-@@ -268,6 +271,7 @@ fun MainMenu(
-                     state = ipProtectionMenuState,
-                     onToggle = onIPProtectionClick,
-                     onNavigate = onIPProtectionNavigate,
-+                    beforeIconShape = EmbermineShape.Circle,
-                 )
-             }
-         }
-@@ -283,6 +287,7 @@ fun MainMenu(
-                     extensionsMenuItemDescription = extensionsMenuItemDescription,
-                     pendingExtensionUpdatesDescription = pendingExtensionUpdatesDescription,
-                     onExtensionsMenuClick = onExtensionsMenuClick,
-+                    beforeIconShape = EmbermineShape.Circle,
-                     extensionSubmenu = extensionSubmenu,
-                 )
-             }
-@@ -339,6 +344,7 @@ fun MainMenu(
-             MenuItem(
-                 label = stringResource(id = R.string.browser_menu_settings),
-                 beforeIconPainter = painterResource(id = iconsR.drawable.mozac_ic_settings_24),
-+                beforeIconShape = EmbermineShape.Circle,
-                 onClick = onSettingsButtonClick,
-             )
-         }
-@@ -405,6 +411,7 @@ private fun ToolsAndActionsMenuGroup(
-             MenuItem(
-                 label = stringResource(id = R.string.browser_menu_edit_bookmark),
-                 beforeIconPainter = painterResource(id = iconsR.drawable.mozac_ic_bookmark_fill_24),
-+                beforeIconShape = EmbermineShape.Circle,
-                 state = MenuItemState.ACTIVE,
-                 onClick = onEditBookmarkButtonClick,
-             )
-@@ -412,6 +419,7 @@ private fun ToolsAndActionsMenuGroup(
-             MenuItem(
-                 label = stringResource(id = R.string.browser_menu_bookmark_this_page_2),
-                 beforeIconPainter = painterResource(id = iconsR.drawable.mozac_ic_bookmark_24),
-+                beforeIconShape = EmbermineShape.Circle,
-                 onClick = onBookmarkPageMenuClick,
-             )
-         }
-@@ -419,6 +427,7 @@ private fun ToolsAndActionsMenuGroup(
-         MenuItem(
-             label = stringResource(id = R.string.browser_menu_find_in_page),
-             beforeIconPainter = painterResource(id = iconsR.drawable.mozac_ic_search_24),
-+            beforeIconShape = EmbermineShape.Circle,
-             onClick = onFindInPageMenuClick,
-         )
- 
-@@ -435,6 +444,7 @@ private fun ToolsAndActionsMenuGroup(
-             label = stringResource(id = labelId),
-             stateDescription = badgeText,
-             beforeIconPainter = painterResource(id = iconsR.drawable.mozac_ic_device_desktop_24),
-+            beforeIconShape = EmbermineShape.Circle,
-             state = menuItemState,
-             onClick = onSwitchToDesktopSiteMenuClick,
-         ) {
-@@ -457,6 +467,7 @@ private fun ToolsAndActionsMenuGroup(
-             extensionsMenuItemDescription = extensionsMenuItemDescription,
-             pendingExtensionUpdatesDescription = pendingExtensionUpdatesDescription,
-             onExtensionsMenuClick = onExtensionsMenuClick,
-+            beforeIconShape = EmbermineShape.Circle,
-             extensionSubmenu = extensionSubmenu,
-         )
- 
-@@ -483,6 +494,7 @@ private fun MoreMenuButtonGroup(
-         label = stringResource(id = R.string.browser_menu_more_settings),
-         stateDescription = "Collapsed",
-         beforeIconPainter = painterResource(id = iconsR.drawable.mozac_ic_ellipsis_horizontal_24),
-+        beforeIconShape = EmbermineShape.Circle,
-         isBeforeIconHighlighted = isMoreMenuHighlighted,
-         onClick = onMoreMenuClick,
-     ) {
-@@ -548,6 +560,7 @@ private fun LibraryMenuGroup(
-         LibraryMenuItem(
-             modifier = Modifier.weight(1f).fillMaxHeight(),
-             iconRes = iconsR.drawable.mozac_ic_history_24,
-+            iconShape = EmbermineShape.ClamShell,
-             labelRes = R.string.library_history,
-             shape = leftShape,
-             index = 0,
-@@ -559,6 +572,7 @@ private fun LibraryMenuGroup(
-         LibraryMenuItem(
-             modifier = Modifier.weight(1f).fillMaxHeight(),
-             iconRes = iconsR.drawable.mozac_ic_bookmark_tray_fill_24,
-+            iconShape = EmbermineShape.ClamShell,
-             labelRes = R.string.library_bookmarks,
-             shape = middleShape,
-             index = 1,
-@@ -571,6 +585,7 @@ private fun LibraryMenuGroup(
-             modifier = Modifier.weight(1f).fillMaxHeight(),
-             isHighlighted = isDownloadHighlighted,
-             iconRes = iconsR.drawable.mozac_ic_download_24,
-+            iconShape = EmbermineShape.ClamShell,
-             labelRes = R.string.library_downloads,
-             shape = if (showPasswords) middleShape else rightShape,
-             index = 2,
-@@ -583,6 +598,7 @@ private fun LibraryMenuGroup(
-             LibraryMenuItem(
-                 modifier = Modifier.weight(1f).fillMaxHeight(),
-                 iconRes = iconsR.drawable.mozac_ic_login_24,
-+                iconShape = EmbermineShape.ClamShell,
-                 labelRes = R.string.browser_menu_passwords,
-                 shape = rightShape,
-                 index = 3,
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/MenuItem.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/MenuItem.kt
-index 3225fb07b892549a8ce28ddbff9c2f6bce91d783..d984b63f92158566531b643e61141688b10a986d 100644
+index 834af41743d9cf55ee2c0cf7c1c83e8b5ac32184..2883da763d34c11e6cbb22139b18f2d52b896480 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/MenuItem.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/MenuItem.kt
-@@ -53,6 +53,7 @@ import androidx.compose.ui.text.style.TextOverflow
+@@ -49,6 +49,7 @@ import androidx.compose.ui.text.style.TextOverflow
  import androidx.compose.ui.tooling.preview.PreviewLightDark
  import androidx.compose.ui.unit.dp
  import mozilla.components.compose.base.button.IconButton
@@ -1281,7 +1040,7 @@ index 3225fb07b892549a8ce28ddbff9c2f6bce91d783..d984b63f92158566531b643e61141688
  import mozilla.components.compose.base.modifier.thenConditional
  import mozilla.components.ui.icons.R as iconsR
  import org.mozilla.fenix.R
-@@ -75,6 +76,7 @@ private val MENU_ITEM_HEIGHT_WITH_DESC = 56.dp
+@@ -70,6 +71,7 @@ private val MENU_ITEM_HEIGHT_WITH_DESC = 56.dp
   * @param labelModifier [Modifier] to be applied to the label.
   * @param beforeIconDescription Content description of the icon.
   * @param isBeforeIconHighlighted Whether or not the menu item should be highlighted with a notification icon.
@@ -1289,7 +1048,7 @@ index 3225fb07b892549a8ce28ddbff9c2f6bce91d783..d984b63f92158566531b643e61141688
   * @param description An optional description text below the label.
   * @param maxDescriptionLines An optional maximum number of lines for the description text to span.
   * @param stateDescription Extra content description about state to be added after the label and description.
-@@ -97,6 +99,7 @@ internal fun MenuItem(
+@@ -92,6 +94,7 @@ internal fun MenuItem(
      labelModifier: Modifier = Modifier,
      beforeIconDescription: String? = null,
      isBeforeIconHighlighted: Boolean = false,
@@ -1297,7 +1056,7 @@ index 3225fb07b892549a8ce28ddbff9c2f6bce91d783..d984b63f92158566531b643e61141688
      description: String? = null,
      maxDescriptionLines: Int = 2,
      stateDescription: String = "",
-@@ -171,6 +174,7 @@ internal fun MenuItem(
+@@ -166,6 +169,7 @@ internal fun MenuItem(
          beforeIconDescription = beforeIconDescription,
          beforeIconTint = iconTint,
          isBeforeIconHighlighted = isBeforeIconHighlighted,
@@ -1305,181 +1064,11 @@ index 3225fb07b892549a8ce28ddbff9c2f6bce91d783..d984b63f92158566531b643e61141688
          showDivider = showDivider,
          afterIconPainter = afterIconPainter,
          afterIconDescription = afterIconDescription,
-diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/MenuNavigation.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/MenuNavigation.kt
-index 021825312c54e1e139141c4251aa9a516694276f..75adb44733e5fbee026355528064e2c0a2c8bcad 100644
---- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/MenuNavigation.kt
-+++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/MenuNavigation.kt
-@@ -35,6 +35,8 @@ import androidx.compose.ui.text.style.TextAlign
- import androidx.compose.ui.tooling.preview.Preview
- import androidx.compose.ui.tooling.preview.PreviewParameter
- import androidx.compose.ui.unit.dp
-+import mozilla.components.compose.base.embermine.EmbermineShape
-+import mozilla.components.compose.base.embermine.ShapedIconBackground
- import mozilla.components.compose.base.theme.PreviewThemeProvider
- import mozilla.components.compose.base.theme.Theme
- import mozilla.components.ui.icons.R as iconsR
-@@ -55,6 +57,7 @@ internal fun MenuNavigation(
-     state: MenuItemState = MenuItemState.ENABLED,
-     goBackState: MenuItemState = MenuItemState.ENABLED,
-     goForwardState: MenuItemState = MenuItemState.ENABLED,
-+    shapedIcons: Boolean = false,
- ) {
-     val navigationHeaderContentDescription =
-         stringResource(id = R.string.browser_main_menu_content_description_navigation_header)
-@@ -70,8 +73,8 @@ internal fun MenuNavigation(
-                             MaterialTheme.colorScheme.surface
-                         }
-                 )
--                .padding(horizontal = 4.dp, vertical = 12.dp)
-                 .verticalScroll(rememberScrollState())
-+                .padding(horizontal = 4.dp, vertical = 12.dp)
-                 .semantics(mergeDescendants = true) {
-                     contentDescription = navigationHeaderContentDescription
-                 },
-@@ -83,6 +86,7 @@ internal fun MenuNavigation(
-             state = goBackState,
-             painter = painterResource(id = iconsR.drawable.mozac_ic_back_24),
-             label = stringResource(id = R.string.browser_menu_back),
-+            iconShape = EmbermineShape.ClamShell.takeIf { shapedIcons },
-             onClick = { onBackButtonClick(false) },
-             onLongClick = { onBackButtonClick(true) },
-         )
-@@ -92,6 +96,7 @@ internal fun MenuNavigation(
-             state = goForwardState,
-             painter = painterResource(id = iconsR.drawable.mozac_ic_forward_24),
-             label = stringResource(id = R.string.browser_menu_forward),
-+            iconShape = EmbermineShape.ClamShell.takeIf { shapedIcons },
-             onClick = { onForwardButtonClick(false) },
-             onLongClick = { onForwardButtonClick(true) },
-         )
-@@ -101,6 +106,7 @@ internal fun MenuNavigation(
-             state = state,
-             painter = painterResource(id = iconsR.drawable.mozac_ic_share_android_24),
-             label = stringResource(id = R.string.browser_menu_share),
-+            iconShape = EmbermineShape.ClamShell.takeIf { shapedIcons },
-             onClick = onShareButtonClick,
-         )
- 
-@@ -110,6 +116,7 @@ internal fun MenuNavigation(
-                 state = state,
-                 painter = painterResource(id = iconsR.drawable.mozac_ic_cross_24),
-                 label = stringResource(id = R.string.browser_menu_stop),
-+                iconShape = EmbermineShape.ClamShell.takeIf { shapedIcons },
-                 onClick = onStopButtonClick,
-             )
-         } else {
-@@ -118,6 +125,7 @@ internal fun MenuNavigation(
-                 state = state,
-                 painter = painterResource(id = iconsR.drawable.mozac_ic_arrow_clockwise_24),
-                 label = stringResource(id = R.string.browser_menu_refresh),
-+                iconShape = EmbermineShape.ClamShell.takeIf { shapedIcons },
-                 onClick = { onRefreshButtonClick(false) },
-                 onLongClick = { onRefreshButtonClick(true) },
-             )
-@@ -131,6 +139,7 @@ private fun MenuNavItem(
-     state: MenuItemState = MenuItemState.ENABLED,
-     painter: Painter,
-     label: String,
-+    iconShape: EmbermineShape? = null,
-     onClick: () -> Unit = {},
-     onLongClick: (() -> Unit)? = null,
- ) {
-@@ -149,11 +158,17 @@ private fun MenuNavItem(
-         verticalArrangement = Arrangement.Top,
-         horizontalAlignment = Alignment.CenterHorizontally,
-     ) {
--        Icon(
--            painter = painter,
--            contentDescription = null,
--            tint = getIconTint(state = state),
--        )
-+        ShapedIconBackground(
-+            shape = iconShape,
-+            defaultContentColor = getIconTint(state = state),
-+            enabled = state != MenuItemState.DISABLED,
-+        ) { contentColor ->
-+            Icon(
-+                painter = painter,
-+                contentDescription = null,
-+                tint = contentColor,
-+            )
-+        }
- 
-         Spacer(modifier = Modifier.height(FirefoxTheme.layout.space.static50))
- 
-diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/header/MozillaAccountMenuItem.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/header/MozillaAccountMenuItem.kt
-index 0b6230fdf14d9ceb31fb3788235ad28378b58625..b389e86ec428c0eee958a4b33b72b3ff86d74d99 100644
---- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/header/MozillaAccountMenuItem.kt
-+++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/header/MozillaAccountMenuItem.kt
-@@ -38,6 +38,8 @@ import androidx.compose.ui.text.style.TextOverflow
- import androidx.compose.ui.tooling.preview.Preview
- import androidx.compose.ui.tooling.preview.PreviewParameter
- import androidx.compose.ui.unit.dp
-+import mozilla.components.compose.base.embermine.EmbermineShape
-+import mozilla.components.compose.base.embermine.ShapedIconBackground
- import mozilla.components.compose.base.theme.ThemedValue
- import mozilla.components.compose.base.theme.ThemedValueProvider
- import mozilla.components.service.fxa.manager.AccountState
-@@ -143,11 +145,11 @@ internal fun MozillaAccountMenuItem(
- }
- 
- @Composable
--private fun FallbackAvatarIcon() {
-+private fun FallbackAvatarIcon(tint: Color) {
-     Icon(
-         painter = painterResource(id = iconsR.drawable.mozac_ic_avatar_circle_24),
-         contentDescription = null,
--        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-+        tint = tint,
-     )
- }
- 
-@@ -165,21 +167,26 @@ private fun AvatarIcon(
-     account: Account?,
-     accountState: AccountState,
- ) {
--    if (accountState is AuthenticationProblem) {
--        WarningAvatarIcon()
--    } else {
--        val avatarUrl = account?.avatar?.url
--
--        if (avatarUrl != null) {
--            Image(
--                url = avatarUrl,
--                modifier = Modifier.clip(CircleShape).size(AVATAR_SIZE),
--                targetSize = AVATAR_SIZE,
--                placeholder = { FallbackAvatarIcon() },
--                fallback = { FallbackAvatarIcon() },
--            )
-+    ShapedIconBackground(
-+        shape = EmbermineShape.Circle,
-+        defaultContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-+    ) { contentColor ->
-+        if (accountState is AuthenticationProblem) {
-+            WarningAvatarIcon()
-         } else {
--            FallbackAvatarIcon()
-+            val avatarUrl = account?.avatar?.url
-+
-+            if (avatarUrl != null) {
-+                Image(
-+                    url = avatarUrl,
-+                    modifier = Modifier.clip(CircleShape).size(AVATAR_SIZE),
-+                    targetSize = AVATAR_SIZE,
-+                    placeholder = { FallbackAvatarIcon(contentColor) },
-+                    fallback = { FallbackAvatarIcon(contentColor) },
-+                )
-+            } else {
-+                FallbackAvatarIcon(contentColor)
-+            }
-         }
-     }
- }
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/toolbar/BrowserToolbarMiddleware.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/toolbar/BrowserToolbarMiddleware.kt
-index 42a5fc80dad6ce051dec4a5c57b644698249cb56..20cb29e50ad9d8d16f86b379b6d91e1d0a31c7dc 100644
+index a27e4cbf003185ee72bb93540cc79c99e78b2b70..04704c0e9cfd05efeb7dc5d8bf09242ec30030c1 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/toolbar/BrowserToolbarMiddleware.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/toolbar/BrowserToolbarMiddleware.kt
-@@ -29,6 +29,7 @@ import mozilla.components.browser.state.store.BrowserStore
+@@ -34,6 +34,7 @@ import mozilla.components.browser.state.store.BrowserStore
  import mozilla.components.browser.thumbnails.BrowserThumbnails
  import mozilla.components.browser.thumbnails.facts.BrowserThumbnailsFacts
  import mozilla.components.browser.toolbar.R as toolbarR
@@ -1487,7 +1076,7 @@ index 42a5fc80dad6ce051dec4a5c57b644698249cb56..20cb29e50ad9d8d16f86b379b6d91e1d
  import mozilla.components.compose.browser.toolbar.concept.Action
  import mozilla.components.compose.browser.toolbar.concept.Action.ActionButton
  import mozilla.components.compose.browser.toolbar.concept.Action.ActionButton.State.DEFAULT
-@@ -1490,7 +1491,18 @@ class BrowserToolbarMiddleware(
+@@ -1556,7 +1557,18 @@ class BrowserToolbarMiddleware(
                  isShortcut && this is ActionButton -> copy(onLongClick = buildShortcutLongPressMenu(source))
                  else -> this
              }
@@ -1507,7 +1096,7 @@ index 42a5fc80dad6ce051dec4a5c57b644698249cb56..20cb29e50ad9d8d16f86b379b6d91e1d
      private fun buildSiteInfoAction(
          drawableResId: Int,
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/toolbar/CustomTabBrowserToolbarMiddleware.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/toolbar/CustomTabBrowserToolbarMiddleware.kt
-index 883cd695307468a57e56923d96fe7978192464a6..10eacd73f4a62fdc5814dd3ea2dd9650564426ef 100644
+index 2338573bdec1a409a5baeeeedfcf6c692d02ff14..0b40a81eec405e59730fae419c8a12b4d088c332 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/toolbar/CustomTabBrowserToolbarMiddleware.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/toolbar/CustomTabBrowserToolbarMiddleware.kt
 @@ -25,6 +25,7 @@ import mozilla.components.browser.state.state.CustomTabSessionState
@@ -1518,7 +1107,7 @@ index 883cd695307468a57e56923d96fe7978192464a6..10eacd73f4a62fdc5814dd3ea2dd9650
  import mozilla.components.compose.browser.toolbar.concept.Action
  import mozilla.components.compose.browser.toolbar.concept.Action.ActionButton
  import mozilla.components.compose.browser.toolbar.concept.Action.ActionButtonRes
-@@ -431,6 +432,7 @@ class CustomTabBrowserToolbarMiddleware(
+@@ -417,6 +418,7 @@ class CustomTabBrowserToolbarMiddleware(
                          contentDescription =
                              uiContext.getString(customtabsR.string.mozac_feature_customtabs_exit_button),
                          onClick = CloseClicked,
@@ -1526,7 +1115,7 @@ index 883cd695307468a57e56923d96fe7978192464a6..10eacd73f4a62fdc5814dd3ea2dd9650
                      )
                  )
  
-@@ -544,6 +546,7 @@ class CustomTabBrowserToolbarMiddleware(
+@@ -530,6 +532,7 @@ class CustomTabBrowserToolbarMiddleware(
                  drawableResId = iconsR.drawable.mozac_ic_more_vertical_round_24,
                  contentDescription = R.string.content_description_menu,
                  onClick = MenuClicked,
@@ -1932,7 +1521,7 @@ index 0000000000000000000000000000000000000000..0d9aa3226aea4766d1126582404a4a27
 +    return typedValue.resourceId
 +}
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/ext/Activity.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/ext/Activity.kt
-index 0e39c9cdc4d87cb7b7929174507e9e4a363e2c39..443d16a28805656d0b6b5419d36235f102605288 100644
+index 233e51bf19a2ab1ff4249f0d6bd23b545abd09d3..0d6b490587611493aaf656ad78e5aaf6b9b2e713 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/ext/Activity.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/ext/Activity.kt
 @@ -21,6 +21,7 @@ import androidx.navigation.NavDirections
@@ -1943,7 +1532,7 @@ index 0e39c9cdc4d87cb7b7929174507e9e4a363e2c39..443d16a28805656d0b6b5419d36235f1
  import mozilla.components.concept.base.crash.Breadcrumb
  import mozilla.components.concept.engine.EngineSession
  import mozilla.components.feature.intent.ext.getSessionId
-@@ -42,6 +43,7 @@ import org.mozilla.fenix.components.menu.MenuDialogFragmentDirections
+@@ -41,6 +42,7 @@ import org.mozilla.fenix.bookmarks.BookmarkFragmentDirections
  import org.mozilla.fenix.customtabs.EXTRA_IS_SANDBOX_CUSTOM_TAB
  import org.mozilla.fenix.customtabs.ExternalAppBrowserActivity
  import org.mozilla.fenix.debugsettings.gleandebugtools.GleanDebugToolsFragmentDirections
@@ -1951,7 +1540,7 @@ index 0e39c9cdc4d87cb7b7929174507e9e4a363e2c39..443d16a28805656d0b6b5419d36235f1
  import org.mozilla.fenix.exceptions.trackingprotection.TrackingProtectionExceptionsFragmentDirections
  import org.mozilla.fenix.home.HomeFragmentDirections
  import org.mozilla.fenix.library.history.HistoryFragmentDirections
-@@ -216,13 +218,18 @@ private fun Activity.openDefaultBrowserSumoPage(
+@@ -215,13 +217,18 @@ private fun Activity.openDefaultBrowserSumoPage(
   * Sets the icon for the back (up) navigation button.
   *
   * @param icon The resource id of the icon.
@@ -2033,7 +1622,7 @@ index 2ce8325e0380aec66454d76746106386689accb1..4b7c72b5d2c0b939fdb1cf26e6b00852
                  item.setOnMenuItemClickListener {
                      onClick()
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/toolbar/BrowserToolbarMiddleware.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/toolbar/BrowserToolbarMiddleware.kt
-index e0a194db2d5262a1075025c0ca68963c14649aac..e9215230ec2f71cf4add5e4e3f9a46b3e50225e6 100644
+index ffb0b6965bcbccd408e3b3d32200c9b2288efaa2..0ea7f95270b64548e9b3ecc482946ed7d61b0a92 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/toolbar/BrowserToolbarMiddleware.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/toolbar/BrowserToolbarMiddleware.kt
 @@ -23,6 +23,7 @@ import mozilla.components.browser.state.selector.getNormalOrPrivateTabs
@@ -2044,7 +1633,7 @@ index e0a194db2d5262a1075025c0ca68963c14649aac..e9215230ec2f71cf4add5e4e3f9a46b3
  import mozilla.components.compose.browser.toolbar.concept.Action
  import mozilla.components.compose.browser.toolbar.concept.Action.ActionButton
  import mozilla.components.compose.browser.toolbar.concept.Action.ActionButtonRes
-@@ -746,6 +747,7 @@ class BrowserToolbarMiddleware(
+@@ -738,6 +739,7 @@ class BrowserToolbarMiddleware(
                      contentDescription = R.string.content_description_menu,
                      highlighted = highlighted,
                      onClick = MenuClicked(source),
@@ -2430,10 +2019,10 @@ index e13b7a64b30496164ca8f5a1a6cb3d317d970b3b..34cfb726049deffc65616eae284be9eb
          inflater: LayoutInflater,
          container: ViewGroup?,
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/IPProtectionScreen.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/IPProtectionScreen.kt
-index 0f2d0c7f7fcc224627f91476d7c51c701b1f82da..a3d5f660c2c9deaa51fb2c7df7829d63f7f9b7f1 100644
+index e562c9284250f29d75db73dcdff43f573bca9827..c886d951282e411cb1e1c04edf0d763793bf5898 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/IPProtectionScreen.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/IPProtectionScreen.kt
-@@ -84,6 +84,7 @@ import mozilla.components.ui.icons.R as iconsR
+@@ -83,6 +83,7 @@ import mozilla.components.ui.icons.R as iconsR
  import org.mozilla.fenix.R
  import org.mozilla.fenix.compose.list.TextListItem
  import org.mozilla.fenix.compose.settings.SettingsSectionHeader
@@ -2441,7 +2030,7 @@ index 0f2d0c7f7fcc224627f91476d7c51c701b1f82da..a3d5f660c2c9deaa51fb2c7df7829d63
  import org.mozilla.fenix.theme.FirefoxTheme
  
  private val PROMO_ILLUSTRATION_SIZE = 60.dp
-@@ -219,10 +220,7 @@ private fun IPProtectionTopAppBar(
+@@ -224,10 +225,7 @@ private fun IPProtectionTopAppBar(
                  onClick = onNavigateBack,
                  contentDescription = stringResource(R.string.ip_protection_navigate_back_button_content_description),
              ) {
@@ -2454,7 +2043,7 @@ index 0f2d0c7f7fcc224627f91476d7c51c701b1f82da..a3d5f660c2c9deaa51fb2c7df7829d63
          },
          actions = {
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/SettingsFragment.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/SettingsFragment.kt
-index 27584e309412bfe517482cc13a15f19b9ea60f49..cfee3cc308184b6448deca2fe218727da5c17ca8 100644
+index 8e08d2fa860f0baeed283afdc92795f786576466..e312b8b8e24928a98ed4131ac2f33a2079a5d381 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/SettingsFragment.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/SettingsFragment.kt
 @@ -40,6 +40,7 @@ import kotlinx.coroutines.CoroutineScope
@@ -2465,7 +2054,7 @@ index 27584e309412bfe517482cc13a15f19b9ea60f49..cfee3cc308184b6448deca2fe218727d
  import mozilla.components.concept.engine.Engine
  import mozilla.components.concept.sync.AccountObserver
  import mozilla.components.concept.sync.AuthType
-@@ -269,6 +270,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SystemInsetsPaddedFragment
+@@ -279,6 +280,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SystemInsetsPaddedFragment
                  title = toolbarTitle,
                  contentDescription = getString(R.string.settings_search_button_content_description),
                  iconResId = iconsR.drawable.mozac_ic_search_24,
@@ -2498,18 +2087,18 @@ index 8c003e54b052e16162d96178a38b9180b4fe5d12..006fdde62d370bbde57154ad0bd1828a
          },
          actions = {
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/autofill/ui/AutofillSettingsScreen.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/autofill/ui/AutofillSettingsScreen.kt
-index dced1dc90861fce8228e4dfff7d4d11001ab65a9..afc01ee43a4be1c05ff98f4e845e0b47e8fbc31a 100644
+index 64d66202b56122e652045d183be8438c4de57776..39c37f6629f03d46914eec36462ad734d4748ca3 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/autofill/ui/AutofillSettingsScreen.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/autofill/ui/AutofillSettingsScreen.kt
-@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.height
- import androidx.compose.foundation.layout.padding
+@@ -14,7 +14,6 @@ import androidx.compose.foundation.rememberScrollState
+ import androidx.compose.foundation.verticalScroll
  import androidx.compose.material3.ExperimentalMaterial3Api
  import androidx.compose.material3.HorizontalDivider
 -import androidx.compose.material3.Icon
  import androidx.compose.material3.Scaffold
  import androidx.compose.material3.Text
  import androidx.compose.material3.TopAppBar
-@@ -44,6 +43,7 @@ import org.mozilla.fenix.debugsettings.addresses.FakeCreditCardsAddressesStorage
+@@ -46,6 +45,7 @@ import org.mozilla.fenix.debugsettings.addresses.FakeCreditCardsAddressesStorage
  import org.mozilla.fenix.debugsettings.addresses.FakeCreditCardsAddressesStorage.Companion.toAddress
  import org.mozilla.fenix.debugsettings.addresses.FakeCreditCardsAddressesStorage.Companion.toCreditCard
  import org.mozilla.fenix.debugsettings.addresses.generateFakeAddressForLangTag
@@ -2517,7 +2106,7 @@ index dced1dc90861fce8228e4dfff7d4d11001ab65a9..afc01ee43a4be1c05ff98f4e845e0b47
  import org.mozilla.fenix.theme.FirefoxTheme
  
  @Composable
-@@ -118,10 +118,7 @@ private fun AutofillSettingsTopBar(store: AutofillSettingsStore) {
+@@ -121,10 +121,7 @@ private fun AutofillSettingsTopBar(store: AutofillSettingsStore) {
                  contentDescription =
                      stringResource(R.string.autofill_settings_navigate_back_button_content_description),
              ) {
@@ -2530,10 +2119,10 @@ index dced1dc90861fce8228e4dfff7d4d11001ab65a9..afc01ee43a4be1c05ff98f4e845e0b47
          },
      )
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/creditcards/ui/CreditCardEditorScreen.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/creditcards/ui/CreditCardEditorScreen.kt
-index 7bdd4ea12b770aed02f90c93d6dba149c3a24b46..c98dbfbdd42dc92259306354d2584172a0ff93b5 100644
+index 94dfba0c867a671f68043da5692cd5281cc1fb02..43fbdc0062e1a73db13154d7195b8519960036c2 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/creditcards/ui/CreditCardEditorScreen.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/creditcards/ui/CreditCardEditorScreen.kt
-@@ -58,6 +58,7 @@ import mozilla.components.compose.base.theme.ThemedValue
+@@ -59,6 +59,7 @@ import mozilla.components.compose.base.theme.ThemedValue
  import mozilla.components.compose.base.theme.ThemedValueProvider
  import mozilla.components.ui.icons.R as iconsR
  import org.mozilla.fenix.R
@@ -2541,7 +2130,7 @@ index 7bdd4ea12b770aed02f90c93d6dba149c3a24b46..c98dbfbdd42dc92259306354d2584172
  import org.mozilla.fenix.settings.creditcards.ui.CreditCardEditorAction.DeleteDialogAction
  import org.mozilla.fenix.settings.creditcards.ui.CreditCardEditorAction.FieldChanged
  import org.mozilla.fenix.theme.FirefoxTheme
-@@ -167,10 +168,7 @@ private fun EditorTopBar(
+@@ -174,10 +175,7 @@ private fun EditorTopBar(
                  onClick = onBackClicked,
                  contentDescription = stringResource(R.string.credit_cards_navigate_back_button_content_description),
              ) {
@@ -2581,10 +2170,10 @@ index b89844be12035b6b7dcf361b1d207587b6b4e8d1..15b7f52a9a73bfb176ed9df156a51118
          inflater: LayoutInflater,
          container: ViewGroup?,
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/ipprotection/IPProtectionLocations.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/ipprotection/IPProtectionLocations.kt
-index 7747ada0222fb99cb33b693fece0782daa2122b3..368bd36f82d6ffe714c1be8ca4a2b6f4c2570567 100644
+index 877dace407478fca212daf2ea8fcb57562a0e32a..7b3f6cd3173d983482736e75c3f9b37f9fbd4665 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/ipprotection/IPProtectionLocations.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/ipprotection/IPProtectionLocations.kt
-@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.padding
+@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.padding
  import androidx.compose.foundation.rememberScrollState
  import androidx.compose.foundation.verticalScroll
  import androidx.compose.material3.ExperimentalMaterial3Api
@@ -2592,7 +2181,7 @@ index 7747ada0222fb99cb33b693fece0782daa2122b3..368bd36f82d6ffe714c1be8ca4a2b6f4
  import androidx.compose.material3.MaterialTheme
  import androidx.compose.material3.Scaffold
  import androidx.compose.material3.SnackbarHost
-@@ -56,6 +55,7 @@ import mozilla.components.ui.icons.R as iconsR
+@@ -52,6 +51,7 @@ import mozilla.components.ui.icons.R as iconsR
  import org.mozilla.fenix.R
  import org.mozilla.fenix.components.menu.compose.MenuGroup
  import org.mozilla.fenix.components.menu.compose.MenuTextItem
@@ -2600,7 +2189,7 @@ index 7747ada0222fb99cb33b693fece0782daa2122b3..368bd36f82d6ffe714c1be8ca4a2b6f4
  import org.mozilla.fenix.theme.FirefoxTheme
  
  /**
-@@ -260,10 +260,7 @@ private fun IPProtectionLocationsTopAppBar(onNavigateBack: () -> Unit) {
+@@ -242,10 +242,7 @@ private fun IPProtectionLocationsTopAppBar(onNavigateBack: () -> Unit) {
                  contentDescription =
                      stringResource(R.string.ip_protection_locations_navigate_back_button_content_description),
              ) {
@@ -2720,7 +2309,7 @@ index b32751b19c184349abf13e0c4a12a170162e1a31..cf5fcf2ea7c3d9ada7158b8004f141e0
          },
          actions = {
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/logins/ui/SavedLoginsScreen.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/logins/ui/SavedLoginsScreen.kt
-index a19f7aa32a3ea14a90cd96dbe4d83f7cbf492a63..6991bd466da648cabe6d4e663e768e03c1505e6b 100644
+index da172ee4f4fa60277759c8f01e3b9cd2b7aeb73c..a0e64b175c9bf28632fbcc71fef4eecf71404796 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/logins/ui/SavedLoginsScreen.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/logins/ui/SavedLoginsScreen.kt
 @@ -67,6 +67,7 @@ import mozilla.components.ui.icons.R as iconsR
@@ -2821,10 +2410,10 @@ index 72bde9927f23109324a6652237205f7ee32af8e0..a6f7630186ad8705d1d96ed59d1ac484
          super.onDestroyView()
          _binding = null
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/trustpanel/ui/ProtectionPanel.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/trustpanel/ui/ProtectionPanel.kt
-index 0db33ca5971ceb1b7058c0eed11006d8532dadc4..522990777a3bf5a79bb6cc246f7e98d8dec92622 100644
+index 2ca08275de113106db8309c327c56c975b9aeb7f..b075d7e79bfb460875961386515ab11b212890cf 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/trustpanel/ui/ProtectionPanel.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/trustpanel/ui/ProtectionPanel.kt
-@@ -38,6 +38,7 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
+@@ -40,6 +40,7 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
  import androidx.compose.ui.unit.dp
  import mozilla.components.compose.base.LinkText
  import mozilla.components.compose.base.LinkTextState
@@ -2832,7 +2421,7 @@ index 0db33ca5971ceb1b7058c0eed11006d8532dadc4..522990777a3bf5a79bb6cc246f7e98d8
  import mozilla.components.compose.base.menu.DropdownMenu
  import mozilla.components.compose.base.menu.MenuItem.CheckableItem
  import mozilla.components.compose.base.text.Text
-@@ -130,6 +131,7 @@ internal fun ProtectionPanel(
+@@ -143,6 +144,7 @@ internal fun ProtectionPanel(
                      label = stringResource(id = R.string.clear_site_data),
                      onClick = onClearSiteDataMenuClick,
                      beforeIconPainter = painterResource(id = iconsR.drawable.mozac_ic_delete_24),
@@ -2840,7 +2429,7 @@ index 0db33ca5971ceb1b7058c0eed11006d8532dadc4..522990777a3bf5a79bb6cc246f7e98d8
                  )
              }
          }
-@@ -251,6 +253,7 @@ private fun ConnectionSecurityMenuGroup(
+@@ -264,6 +266,7 @@ private fun ConnectionSecurityMenuGroup(
              MenuItem(
                  label = stringResource(id = R.string.connection_security_panel_secure),
                  beforeIconPainter = painterResource(id = iconsR.drawable.mozac_ic_lock_24),
@@ -2848,7 +2437,7 @@ index 0db33ca5971ceb1b7058c0eed11006d8532dadc4..522990777a3bf5a79bb6cc246f7e98d8
                  description =
                      stringResource(
                          id = R.string.connection_security_panel_verified_by,
-@@ -273,6 +276,7 @@ private fun ConnectionSecurityMenuGroup(
+@@ -286,6 +289,7 @@ private fun ConnectionSecurityMenuGroup(
              MenuItem(
                  label = stringResource(id = R.string.connection_security_panel_not_secure),
                  beforeIconPainter = painterResource(id = iconsR.drawable.mozac_ic_lock_slash_multicolor_24),
@@ -2856,7 +2445,7 @@ index 0db33ca5971ceb1b7058c0eed11006d8532dadc4..522990777a3bf5a79bb6cc246f7e98d8
                  state = MenuItemState.CRITICAL,
              )
          }
-@@ -292,6 +296,7 @@ private fun IPProtectionMenuGroup(
+@@ -305,6 +309,7 @@ private fun IPProtectionMenuGroup(
                  state = ipProtectionMenuState,
                  onToggle = onIPProtectionToggle,
                  onNavigate = onIPProtectionNavigate,
@@ -3194,10 +2783,10 @@ index bba8ea5ad308654f42a37f971ba02777a810c19e..78c52ef4433448ede6804a62edde5115
      }
  }
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/tabpage/TabLayout.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/tabpage/TabLayout.kt
-index 4db06b68de3b5692356b61cd6b0ed7a7c7eae941..0b67065e25842040bd2d498f623fa976c1aa07a1 100644
+index acf158f8f53e6ac7001e7a07332df53e9feb3929..113d28117e55c483526d24d5a7ce73dbe7a52ffe 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/tabpage/TabLayout.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/tabpage/TabLayout.kt
-@@ -80,7 +80,9 @@ import kotlin.math.max
+@@ -78,7 +78,9 @@ import kotlin.math.max
  import kotlinx.coroutines.flow.filterNotNull
  import kotlinx.coroutines.flow.first
  import mozilla.components.compose.base.RadioCheckmark
@@ -3207,7 +2796,7 @@ index 4db06b68de3b5692356b61cd6b0ed7a7c7eae941..0b67065e25842040bd2d498f623fa976
  import mozilla.components.compose.base.modifier.thenConditional
  import mozilla.components.compose.base.theme.Theme
  import mozilla.components.compose.base.theme.ThemedValue
-@@ -1168,6 +1170,8 @@ private fun TabListItemContent(
+@@ -1154,6 +1156,8 @@ private fun TabListItemContent(
                          RadioCheckmark(
                              isSelected = selectionState.isSelected,
                              modifier = Modifier.padding(end = FirefoxTheme.layout.space.dynamic200),
@@ -3216,7 +2805,7 @@ index 4db06b68de3b5692356b61cd6b0ed7a7c7eae941..0b67065e25842040bd2d498f623fa976
                          )
                      } else {
                          TabGroupMenuButton(
-@@ -1690,6 +1694,8 @@ private fun ReorderableTabList(
+@@ -1670,6 +1674,8 @@ private fun ReorderableTabList(
                                          RadioCheckmark(
                                              isSelected = selectionState.isSelected,
                                              modifier = Modifier.padding(end = FirefoxTheme.layout.space.dynamic200),
@@ -3226,10 +2815,10 @@ index 4db06b68de3b5692356b61cd6b0ed7a7c7eae941..0b67065e25842040bd2d498f623fa976
                                      } else {
                                          TabGroupMenuButton(
 diff --git a/mobile/android/fenix/app/src/test/java/org/mozilla/fenix/components/toolbar/BrowserToolbarMiddlewareTest.kt b/mobile/android/fenix/app/src/test/java/org/mozilla/fenix/components/toolbar/BrowserToolbarMiddlewareTest.kt
-index 6b0be74e00d304f7c50a65393f7d2e59b3137ef3..5da5f8ab08ab49943d3acbad431cd03174301fa3 100644
+index 5a0118a4919090ed5de89843e3a77fab1e38a989..c9908ad6c6d84d976b8dbff11cf668fc058a50b1 100644
 --- a/mobile/android/fenix/app/src/test/java/org/mozilla/fenix/components/toolbar/BrowserToolbarMiddlewareTest.kt
 +++ b/mobile/android/fenix/app/src/test/java/org/mozilla/fenix/components/toolbar/BrowserToolbarMiddlewareTest.kt
-@@ -54,6 +54,7 @@ import mozilla.components.browser.state.store.BrowserStore
+@@ -58,6 +58,7 @@ import mozilla.components.browser.state.store.BrowserStore
  import mozilla.components.browser.thumbnails.BrowserThumbnails
  import mozilla.components.browser.thumbnails.facts.BrowserThumbnailsFacts
  import mozilla.components.browser.toolbar.R as toolbarR
@@ -3237,7 +2826,7 @@ index 6b0be74e00d304f7c50a65393f7d2e59b3137ef3..5da5f8ab08ab49943d3acbad431cd031
  import mozilla.components.compose.browser.toolbar.concept.Action
  import mozilla.components.compose.browser.toolbar.concept.Action.ActionButton
  import mozilla.components.compose.browser.toolbar.concept.Action.ActionButtonRes
-@@ -2159,6 +2160,7 @@ class BrowserToolbarMiddlewareTest {
+@@ -2170,6 +2171,7 @@ class BrowserToolbarMiddlewareTest {
                      contentDescription = toolbarR.string.mozac_browser_toolbar_content_description_site_info,
                      onClick = StartPageActions.SiteInfoClicked,
                      testTag = SITE_INFO_LOCAL_FILE,
@@ -3245,7 +2834,7 @@ index 6b0be74e00d304f7c50a65393f7d2e59b3137ef3..5da5f8ab08ab49943d3acbad431cd031
                  )
  
              val toolbarStore = buildStore(middleware)
-@@ -2193,6 +2195,7 @@ class BrowserToolbarMiddlewareTest {
+@@ -2204,6 +2206,7 @@ class BrowserToolbarMiddlewareTest {
                      contentDescription = toolbarR.string.mozac_browser_toolbar_content_description_site_info,
                      onClick = StartPageActions.SiteInfoClicked,
                      testTag = SITE_INFO_SECURE,
@@ -3253,7 +2842,7 @@ index 6b0be74e00d304f7c50a65393f7d2e59b3137ef3..5da5f8ab08ab49943d3acbad431cd031
                  )
  
              val toolbarStore = buildStore(middleware)
-@@ -2267,6 +2270,7 @@ class BrowserToolbarMiddlewareTest {
+@@ -2278,6 +2281,7 @@ class BrowserToolbarMiddlewareTest {
                      contentDescription = toolbarR.string.mozac_browser_toolbar_content_description_site_info,
                      onClick = StartPageActions.SiteInfoClicked,
                      testTag = SITE_INFO_SECURE,
@@ -3261,7 +2850,7 @@ index 6b0be74e00d304f7c50a65393f7d2e59b3137ef3..5da5f8ab08ab49943d3acbad431cd031
                  )
              val expectedInsecureIndicator =
                  ActionButtonRes(
-@@ -2274,6 +2278,7 @@ class BrowserToolbarMiddlewareTest {
+@@ -2285,6 +2289,7 @@ class BrowserToolbarMiddlewareTest {
                      contentDescription = toolbarR.string.mozac_browser_toolbar_content_description_site_info,
                      onClick = StartPageActions.SiteInfoClicked,
                      testTag = SITE_INFO_INSECURE_CONNECTION,
@@ -3269,7 +2858,7 @@ index 6b0be74e00d304f7c50a65393f7d2e59b3137ef3..5da5f8ab08ab49943d3acbad431cd031
                  )
              val toolbarStore =
                  buildStore(middleware).also {
-@@ -2325,6 +2330,7 @@ class BrowserToolbarMiddlewareTest {
+@@ -2336,6 +2341,7 @@ class BrowserToolbarMiddlewareTest {
                      contentDescription = toolbarR.string.mozac_browser_toolbar_content_description_site_info,
                      onClick = StartPageActions.SiteInfoClicked,
                      testTag = SITE_INFO_INSECURE_CONNECTION,
@@ -3277,7 +2866,7 @@ index 6b0be74e00d304f7c50a65393f7d2e59b3137ef3..5da5f8ab08ab49943d3acbad431cd031
                  )
              val toolbarStore =
                  buildStore(middleware).also {
-@@ -2368,6 +2374,7 @@ class BrowserToolbarMiddlewareTest {
+@@ -2379,6 +2385,7 @@ class BrowserToolbarMiddlewareTest {
                      contentDescription = toolbarR.string.mozac_browser_toolbar_content_description_site_info,
                      onClick = StartPageActions.SiteInfoClicked,
                      testTag = SITE_INFO_SECURE,
@@ -3285,7 +2874,7 @@ index 6b0be74e00d304f7c50a65393f7d2e59b3137ef3..5da5f8ab08ab49943d3acbad431cd031
                  )
              val expectedInsecureIndicator =
                  ActionButtonRes(
-@@ -2375,6 +2382,7 @@ class BrowserToolbarMiddlewareTest {
+@@ -2386,6 +2393,7 @@ class BrowserToolbarMiddlewareTest {
                      contentDescription = toolbarR.string.mozac_browser_toolbar_content_description_site_info,
                      onClick = StartPageActions.SiteInfoClicked,
                      testTag = SITE_INFO_TRACKING_PROTECTION_OFF,
@@ -3293,7 +2882,7 @@ index 6b0be74e00d304f7c50a65393f7d2e59b3137ef3..5da5f8ab08ab49943d3acbad431cd031
                  )
              val toolbarStore =
                  buildStore(middleware).also {
-@@ -2425,6 +2433,7 @@ class BrowserToolbarMiddlewareTest {
+@@ -2436,6 +2444,7 @@ class BrowserToolbarMiddlewareTest {
                      contentDescription = toolbarR.string.mozac_browser_toolbar_content_description_site_info,
                      onClick = StartPageActions.SiteInfoClicked,
                      testTag = SITE_INFO_SECURE,
@@ -3301,7 +2890,7 @@ index 6b0be74e00d304f7c50a65393f7d2e59b3137ef3..5da5f8ab08ab49943d3acbad431cd031
                  )
              val expectedInsecureIndicator =
                  ActionButtonRes(
-@@ -2432,6 +2441,7 @@ class BrowserToolbarMiddlewareTest {
+@@ -2443,6 +2452,7 @@ class BrowserToolbarMiddlewareTest {
                      contentDescription = toolbarR.string.mozac_browser_toolbar_content_description_site_info,
                      onClick = StartPageActions.SiteInfoClicked,
                      testTag = SITE_INFO_TRACKING_PROTECTION_OFF,
@@ -3309,7 +2898,7 @@ index 6b0be74e00d304f7c50a65393f7d2e59b3137ef3..5da5f8ab08ab49943d3acbad431cd031
                  )
              val toolbarStore =
                  buildStore(middleware).also {
-@@ -2840,6 +2850,7 @@ class BrowserToolbarMiddlewareTest {
+@@ -2851,6 +2861,7 @@ class BrowserToolbarMiddlewareTest {
                      contentDescription = toolbarR.string.mozac_browser_toolbar_content_description_site_info,
                      onClick = StartPageActions.SiteInfoClicked,
                      testTag = SITE_INFO_INSECURE_CONNECTION,
@@ -3317,7 +2906,7 @@ index 6b0be74e00d304f7c50a65393f7d2e59b3137ef3..5da5f8ab08ab49943d3acbad431cd031
                  )
  
              var toolbarPageActions = toolbarStore.state.displayState.pageActionsStart
-@@ -4486,6 +4497,7 @@ class BrowserToolbarMiddlewareTest {
+@@ -4595,6 +4606,7 @@ class BrowserToolbarMiddlewareTest {
              contentDescription = R.string.content_description_menu,
              highlighted = highlighted,
              onClick = MenuClicked(source),
@@ -3326,7 +2915,7 @@ index 6b0be74e00d304f7c50a65393f7d2e59b3137ef3..5da5f8ab08ab49943d3acbad431cd031
  
      private fun expectedBookmarkButton(source: Source = Source.AddressBar.BrowserEnd) =
 diff --git a/mobile/android/fenix/app/src/test/java/org/mozilla/fenix/components/toolbar/CustomTabBrowserToolbarMiddlewareTest.kt b/mobile/android/fenix/app/src/test/java/org/mozilla/fenix/components/toolbar/CustomTabBrowserToolbarMiddlewareTest.kt
-index 175dbf0de4d5119d79f6cf5f2c3064e7e652e922..d5cdd3b00af12473212dcf85ce3707945d5ae61a 100644
+index 2579c592ca3224896cd2b46bf75b8a0e8023cb0b..ef64838137023305832616cf86bea23b23def3b5 100644
 --- a/mobile/android/fenix/app/src/test/java/org/mozilla/fenix/components/toolbar/CustomTabBrowserToolbarMiddlewareTest.kt
 +++ b/mobile/android/fenix/app/src/test/java/org/mozilla/fenix/components/toolbar/CustomTabBrowserToolbarMiddlewareTest.kt
 @@ -36,6 +36,7 @@ import mozilla.components.browser.state.state.createCustomTab
@@ -3337,7 +2926,7 @@ index 175dbf0de4d5119d79f6cf5f2c3064e7e652e922..d5cdd3b00af12473212dcf85ce370794
  import mozilla.components.compose.browser.toolbar.concept.Action.ActionButton
  import mozilla.components.compose.browser.toolbar.concept.Action.ActionButtonRes
  import mozilla.components.compose.browser.toolbar.concept.Action.AnimatedPillActionRes
-@@ -142,6 +143,7 @@ class CustomTabBrowserToolbarMiddlewareTest {
+@@ -140,6 +141,7 @@ class CustomTabBrowserToolbarMiddlewareTest {
                  drawable = AppCompatResources.getDrawable(testContext, iconsR.drawable.mozac_ic_cross_24),
                  contentDescription = testContext.getString(customtabsR.string.mozac_feature_customtabs_exit_button),
                  onClick = CloseClicked,
@@ -3345,7 +2934,7 @@ index 175dbf0de4d5119d79f6cf5f2c3064e7e652e922..d5cdd3b00af12473212dcf85ce370794
              )
  
          val toolbarStore = buildStore()
-@@ -149,6 +151,7 @@ class CustomTabBrowserToolbarMiddlewareTest {
+@@ -147,6 +149,7 @@ class CustomTabBrowserToolbarMiddlewareTest {
          val toolbarBrowserActions = toolbarStore.state.displayState.browserActionsStart
          assertEquals(1, toolbarBrowserActions.size)
          val closeButton = toolbarBrowserActions[0] as ActionButton
@@ -3353,7 +2942,7 @@ index 175dbf0de4d5119d79f6cf5f2c3064e7e652e922..d5cdd3b00af12473212dcf85ce370794
          assertNotNull(closeButton.drawable)
          assertEquals(expectedCloseButton.drawable?.state, closeButton.drawable?.state)
      }
-@@ -163,6 +166,7 @@ class CustomTabBrowserToolbarMiddlewareTest {
+@@ -161,6 +164,7 @@ class CustomTabBrowserToolbarMiddlewareTest {
                  drawable = closeButtonIcon.toDrawable(testContext.resources),
                  contentDescription = testContext.getString(customtabsR.string.mozac_feature_customtabs_exit_button),
                  onClick = CloseClicked,
@@ -3361,7 +2950,7 @@ index 175dbf0de4d5119d79f6cf5f2c3064e7e652e922..d5cdd3b00af12473212dcf85ce370794
              )
  
          val toolbarStore = buildStore()
-@@ -170,6 +174,7 @@ class CustomTabBrowserToolbarMiddlewareTest {
+@@ -168,6 +172,7 @@ class CustomTabBrowserToolbarMiddlewareTest {
          val toolbarBrowserActions = toolbarStore.state.displayState.browserActionsStart
          assertEquals(1, toolbarBrowserActions.size)
          val closeButton = toolbarBrowserActions[0] as ActionButton
@@ -3369,7 +2958,7 @@ index 175dbf0de4d5119d79f6cf5f2c3064e7e652e922..d5cdd3b00af12473212dcf85ce370794
          assertEquals(expectedCloseButton.contentDescription, closeButton.contentDescription)
          assertEquals(expectedCloseButton.shouldTint, closeButton.shouldTint)
          assertNotNull(closeButton.drawable)
-@@ -1063,6 +1068,7 @@ class CustomTabBrowserToolbarMiddlewareTest {
+@@ -1061,6 +1066,7 @@ class CustomTabBrowserToolbarMiddlewareTest {
                  drawableResId = iconsR.drawable.mozac_ic_more_vertical_round_24,
                  contentDescription = R.string.content_description_menu,
                  onClick = MenuClicked,
@@ -3377,7 +2966,7 @@ index 175dbf0de4d5119d79f6cf5f2c3064e7e652e922..d5cdd3b00af12473212dcf85ce370794
              )
  
          val toolbarStore = buildStore()
-@@ -1081,6 +1087,7 @@ class CustomTabBrowserToolbarMiddlewareTest {
+@@ -1079,6 +1085,7 @@ class CustomTabBrowserToolbarMiddlewareTest {
                  drawableResId = iconsR.drawable.mozac_ic_more_vertical_round_24,
                  contentDescription = R.string.content_description_menu,
                  onClick = MenuClicked,
@@ -3503,10 +3092,10 @@ index 0000000000000000000000000000000000000000..ee7930fbf68e5ce00343f31b8bcd8520
 +    )
 +}
 diff --git a/mobile/android/fenix/app/src/test/java/org/mozilla/fenix/home/toolbar/BrowserToolbarMiddlewareTest.kt b/mobile/android/fenix/app/src/test/java/org/mozilla/fenix/home/toolbar/BrowserToolbarMiddlewareTest.kt
-index f74def6ca47b26832b07b46081b85e6239a1654b..25cc16c6269f162611273b0270e109cc097e2093 100644
+index 7cf21869bd98c9b1d2c3d61b22e68595354ef1a2..1190dda52ee6ece9b672566f248e623349ea98b1 100644
 --- a/mobile/android/fenix/app/src/test/java/org/mozilla/fenix/home/toolbar/BrowserToolbarMiddlewareTest.kt
 +++ b/mobile/android/fenix/app/src/test/java/org/mozilla/fenix/home/toolbar/BrowserToolbarMiddlewareTest.kt
-@@ -36,6 +36,7 @@ import mozilla.components.browser.state.state.content.HistoryState
+@@ -37,6 +37,7 @@ import mozilla.components.browser.state.state.content.HistoryState
  import mozilla.components.browser.state.state.createTab
  import mozilla.components.browser.state.state.selectedOrDefaultSearchEngine
  import mozilla.components.browser.state.store.BrowserStore
@@ -3514,7 +3103,7 @@ index f74def6ca47b26832b07b46081b85e6239a1654b..25cc16c6269f162611273b0270e109cc
  import mozilla.components.compose.browser.toolbar.concept.Action.ActionButton
  import mozilla.components.compose.browser.toolbar.concept.Action.ActionButtonRes
  import mozilla.components.compose.browser.toolbar.concept.Action.SearchSelectorAction
-@@ -1763,6 +1764,7 @@ class BrowserToolbarMiddlewareTest {
+@@ -1812,6 +1813,7 @@ class BrowserToolbarMiddlewareTest {
              contentDescription = R.string.content_description_menu,
              highlighted = highlighted,
              onClick = MenuClicked(source),

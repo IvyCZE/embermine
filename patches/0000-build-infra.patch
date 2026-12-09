@@ -16,7 +16,7 @@ Port ShakeSensitivitySlider and FontSizeSlider to the SliderState overload of
 Slider: material3 1.5 hid the value/thumb/track overload.
 
 diff --git a/gradle/libs.versions.toml b/gradle/libs.versions.toml
-index ca2d0f4a7b4f8bd892e2a3f18474d770f1fe162f..78d3ca5e674f1d0d4e64ae91183c50dc74c0a9f8 100644
+index e33ed530def685d0ab67128f801e271d9a0fc88e..47a653e0df08d434055776d972fc9b9dfc0030d9 100644
 --- a/gradle/libs.versions.toml
 +++ b/gradle/libs.versions.toml
 @@ -216,7 +216,7 @@ androidx-compose-bom = { module = "androidx.compose:compose-bom", version.ref =
@@ -144,10 +144,10 @@ index e6368976f1c6a87519bdfdcf1de9e137d29b20da..902b103d257991fab4799c46116b372c
              Modifier.fillMaxWidth().semantics {
                  contentDescription = sliderContentDescription
 diff --git a/mobile/android/fenix/app/build.gradle b/mobile/android/fenix/app/build.gradle
-index 09fbed05d1c1817ae0607bfd418a94d6a012a83a..0e9b65ad03ca103180fbdc18dc71fd61f3dadc3b 100644
+index 4e2a7445dcde2dce85cbcb91d6e853a90d8c6988..a26086d98641c0c9004b3c5ac93e2ef902a8d0c8 100644
 --- a/mobile/android/fenix/app/build.gradle
 +++ b/mobile/android/fenix/app/build.gradle
-@@ -76,6 +76,8 @@ android {
+@@ -77,6 +77,8 @@ android {
  
          buildConfigField "String[]", "SUPPORTED_LOCALE_ARRAY", getSupportedLocales()
          buildConfigField "boolean", "IS_BENCHMARK_BUILD", "false"
@@ -156,7 +156,7 @@ index 09fbed05d1c1817ae0607bfd418a94d6a012a83a..0e9b65ad03ca103180fbdc18dc71fd61
      }
  
      def releaseTemplate = {
-@@ -246,10 +248,8 @@ android {
+@@ -247,10 +249,8 @@ android {
              if (project.hasProperty("benchmarkTest")) {
                  include "arm64-v8a"
              } else {
@@ -169,7 +169,7 @@ index 09fbed05d1c1817ae0607bfd418a94d6a012a83a..0e9b65ad03ca103180fbdc18dc71fd61
              }
          }
      }
-@@ -290,6 +290,8 @@ android {
+@@ -291,6 +291,8 @@ android {
  androidComponents {
      onVariants(selector().all()) { variant ->
          def buildType = variant.buildType
@@ -178,7 +178,7 @@ index 09fbed05d1c1817ae0607bfd418a94d6a012a83a..0e9b65ad03ca103180fbdc18dc71fd61
  
          project.logger.debug("----------------------------------------------")
          project.logger.debug("Variant name:      " + variant.name)
-@@ -301,19 +303,20 @@ androidComponents {
+@@ -302,19 +304,20 @@ androidComponents {
          // object so we could read the flag directly; onVariants only gives us the build type name, so
          // we gate on the names instead.
          if (buildType in ['nightly', 'beta', 'release', 'benchmark']) {
@@ -314,10 +314,10 @@ index 0000000000000000000000000000000000000000..167d46a7c1b46f1a6405b8a4f7954696
 +    }
 +}
 diff --git a/mobile/android/gradle/plugins/conventions/src/main/java/org/mozilla/conventions/ProjectPlugin.kt b/mobile/android/gradle/plugins/conventions/src/main/java/org/mozilla/conventions/ProjectPlugin.kt
-index 4dae93c707b198f44eeee552b65d50af6ce2eba0..260965c3371a5014e589d9210f88250bbb779635 100644
+index 3b39e8b074bed5d7c8f166864739fcb8f920e413..c631477fc526c09ab5ee4bfad64be4029c81e5de 100644
 --- a/mobile/android/gradle/plugins/conventions/src/main/java/org/mozilla/conventions/ProjectPlugin.kt
 +++ b/mobile/android/gradle/plugins/conventions/src/main/java/org/mozilla/conventions/ProjectPlugin.kt
-@@ -343,7 +343,7 @@ class ProjectPlugin : Plugin<Project> {
+@@ -352,7 +352,7 @@ class ProjectPlugin : Plugin<Project> {
      private fun configureKotlinWarningsAsErrors(project: Project) {
          project.tasks.withType<KotlinCompile>().configureEach {
              compilerOptions {
@@ -327,7 +327,7 @@ index 4dae93c707b198f44eeee552b65d50af6ce2eba0..260965c3371a5014e589d9210f88250b
          }
      }
 diff --git a/mobile/android/gradle/plugins/conventions/src/main/java/org/mozilla/conventions/SettingsPlugin.kt b/mobile/android/gradle/plugins/conventions/src/main/java/org/mozilla/conventions/SettingsPlugin.kt
-index 35563c1a00e34d692b0ba87c14560b92dbe8ebe7..2226ea61f150ad5410317c561d2cb1468eb94f87 100644
+index 864a719581318eb3b18079be6da81b11630c443f..de1b8f3ee45d9a8bedca62f6fdba0ab7b948e40f 100644
 --- a/mobile/android/gradle/plugins/conventions/src/main/java/org/mozilla/conventions/SettingsPlugin.kt
 +++ b/mobile/android/gradle/plugins/conventions/src/main/java/org/mozilla/conventions/SettingsPlugin.kt
 @@ -28,6 +28,8 @@ private data class AutoPublishConfig(
@@ -339,7 +339,7 @@ index 35563c1a00e34d692b0ba87c14560b92dbe8ebe7..2226ea61f150ad5410317c561d2cb146
  abstract class SettingsPlugin : Plugin<Settings> {
      private val logger = Logging.getLogger(SettingsPlugin::class.java)
  
-@@ -129,7 +131,8 @@ abstract class SettingsPlugin : Plugin<Settings> {
+@@ -128,7 +130,8 @@ abstract class SettingsPlugin : Plugin<Settings> {
              rootGradle.taskGraph.allTasks.forEach { task ->
                  val mozilla = task.project.extensions.findByType(ProjectExtension::class.java)
                      ?: return@forEach

@@ -26,10 +26,10 @@ index 6b0618ff1073da2e865b2ea60cb701cceceee501..4d9ca982437decc22bf04e7ab428d29f
  
  # Python Byte-compiled / optimized / DLL files
 diff --git a/mobile/android/fenix/app/build.gradle b/mobile/android/fenix/app/build.gradle
-index a377a14b3ce6c7a166e6868b44702e887c4e57b3..bdc5c753154005cd0238f6ba233a01952ca74127 100644
+index ea358bf1929b83282bd88374df72a1c2009cfa1e..b03cb2143e7f45e28f291c2dfb9e75160328991c 100644
 --- a/mobile/android/fenix/app/build.gradle
 +++ b/mobile/android/fenix/app/build.gradle
-@@ -341,8 +341,8 @@ androidComponents {
+@@ -342,8 +342,8 @@ androidComponents {
  // -------------------------------------------------------------------------------------------------
  
  android.defaultConfig.with {
@@ -40,7 +40,7 @@ index a377a14b3ce6c7a166e6868b44702e887c4e57b3..bdc5c753154005cd0238f6ba233a0195
  
      // Reading the sentry token from a local file (if it exists). In a release task on taskcluster it will be available.
      buildConfigField 'String', 'SENTRY_TOKEN', 'null'
-@@ -406,6 +406,13 @@ android.defaultConfig.with {
+@@ -407,6 +407,13 @@ android.defaultConfig.with {
      } catch (FileNotFoundException ignored) {
          buildConfigField 'String', 'WALLPAPER_URL', '""'
      }
@@ -55,7 +55,7 @@ index a377a14b3ce6c7a166e6868b44702e887c4e57b3..bdc5c753154005cd0238f6ba233a0195
  }
  
 diff --git a/mobile/android/fenix/app/onboarding.fml.yaml b/mobile/android/fenix/app/onboarding.fml.yaml
-index 3666e564b73cc68d06cb1a2c14d2987d7bd867e2..d092caca7bc6a3808cb90f29865d8f6835015f79 100644
+index 3f4f3c7177c47f720072641c1f75b3dbedf745ed..ac28f92ae039a63920ebc46d0b54c992c7bde0f3 100644
 --- a/mobile/android/fenix/app/onboarding.fml.yaml
 +++ b/mobile/android/fenix/app/onboarding.fml.yaml
 @@ -34,7 +34,7 @@ features:
@@ -81,10 +81,10 @@ index 396cc371e94bb479ffd646aa0ef0dd634a0c4680..afa2b504c28136b645620bea5e68c54e
                  ) + " " + getStringResource(composeBaseR.string.mozac_compose_base_link_text_links_available),
                  useUnmergedTree = true,
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/FenixApplication.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/FenixApplication.kt
-index eefee04e17db1ec639d12864fdd9c60670c543b2..8f9aff06af883aa3c3a33c31d4415b65cf1936a3 100644
+index a1b93d90cd9cbc9f3ab7f973344af796afb287b8..736a247587d2758f8ce2d7ce8c3a1c63e8571c78 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/FenixApplication.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/FenixApplication.kt
-@@ -657,7 +657,9 @@ open class FenixApplication : Application(), Provider, ThemeProvider {
+@@ -661,7 +661,9 @@ open class FenixApplication : Application(), Provider, ThemeProvider {
          runOnVisualCompleteness(queue) {
              components.nimbus.geckoPrefHandler.start()
              applicationScope.launch(ioDispatcher) {
@@ -96,10 +96,10 @@ index eefee04e17db1ec639d12864fdd9c60670c543b2..8f9aff06af883aa3c3a33c31d4415b65
              }
          }
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/HomeActivity.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/HomeActivity.kt
-index f18cbc660d6bdd68a5c926729743854816274a7d..eadd7f4c740f1858d05b95e3237e8702504ece39 100644
+index 7da500bd7b92d6074d94e83c83c6302fda8eb7c4..f8daa1ff303cdf3d054b5b35dd7cb17725250cad 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/HomeActivity.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/HomeActivity.kt
-@@ -300,6 +300,7 @@ open class HomeActivity : LocaleAwareAppCompatActivity(), NavHostActivity, Crash
+@@ -304,6 +304,7 @@ open class HomeActivity : LocaleAwareAppCompatActivity(), NavHostActivity, Crash
              settings = components.settings,
              resources = resources,
              crashReporter = components.analytics.crashReporter,
@@ -152,10 +152,10 @@ index e72e6b933cf3e1fbabca0cd49d8b6d724d6abeb3..f51af1150f85b4fabb477ca737c71da4
  private fun getSentryProjectUrl(): String? {
      val baseUrl = "https://sentry.io/organizations/mozilla/issues"
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/Core.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/Core.kt
-index 0b628fb81f7a08f59933c80392b99e9d88771b50..63fdbe9907dcd8686c9602dd3e1e06e83bbdb5c9 100644
+index c4795e68fad89d85948b0e96d33ebb5c4841ebaa..8a8de6a341875c2b0a99bb809ae7c647946699b4 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/Core.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/Core.kt
-@@ -122,6 +122,7 @@ import org.mozilla.fenix.components.search.ApplicationSearchMiddleware
+@@ -124,6 +124,7 @@ import org.mozilla.fenix.components.search.ApplicationSearchMiddleware
  import org.mozilla.fenix.components.search.SearchMigration
  import org.mozilla.fenix.components.search.SearchWidgetMiddleware
  import org.mozilla.fenix.downloads.DownloadService
@@ -163,7 +163,7 @@ index 0b628fb81f7a08f59933c80392b99e9d88771b50..63fdbe9907dcd8686c9602dd3e1e06e8
  import org.mozilla.fenix.ext.components
  import org.mozilla.fenix.ext.isLargeWindow
  import org.mozilla.fenix.gecko.GeckoProvider
-@@ -263,6 +264,7 @@ class Core(
+@@ -269,6 +270,7 @@ class Core(
              )
              .also {
                  WebCompatFeature.install(it)
@@ -172,18 +172,18 @@ index 0b628fb81f7a08f59933c80392b99e9d88771b50..63fdbe9907dcd8686c9602dd3e1e06e8
      }
  
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/metrics/MetricController.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/metrics/MetricController.kt
-index c372cbd7dc2abb96b047e66deb2ab3d614457b03..20cb6a2fb079930982deb4edac4d7390b448c02b 100644
+index 941ac1837e1cbe5f27a7ae59cf72b8db911c9ce4..b2914ac716db842670fc990f8495eb56bddc1acf 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/metrics/MetricController.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/metrics/MetricController.kt
-@@ -74,6 +74,7 @@ import org.mozilla.fenix.GleanMetrics.Sync
- import org.mozilla.fenix.GleanMetrics.SyncedTabs
+@@ -75,6 +75,7 @@ import org.mozilla.fenix.GleanMetrics.SyncedTabs
  import org.mozilla.fenix.GleanMetrics.TrackingProtection
+ import org.mozilla.fenix.browser.TabGroupContextMenuCandidate
  import org.mozilla.fenix.components.share.ShareSource
 +import org.mozilla.fenix.embermine.EmbermineMetricController
  import org.mozilla.fenix.utils.Settings
  
  interface MetricController {
-@@ -85,8 +86,8 @@ interface MetricController {
+@@ -86,8 +87,8 @@ interface MetricController {
  
      companion object {
          /**
@@ -194,7 +194,7 @@ index c372cbd7dc2abb96b047e66deb2ab3d614457b03..20cb6a2fb079930982deb4edac4d7390
           *
           * @param services the list of available services to start
           * @param isDataTelemetryEnabled has data telemetry been enabled?
-@@ -110,7 +111,11 @@ interface MetricController {
+@@ -111,7 +112,11 @@ interface MetricController {
                      settings,
                  )
              } else {
@@ -358,7 +358,7 @@ index 0000000000000000000000000000000000000000..c0ca5de068a473a176576096764ff8f0
 +    return builder.build()
 +}
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/gecko/GeckoProvider.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/gecko/GeckoProvider.kt
-index c1ccddf9a01118f5f1b4539fd85f1521908e55aa..244eb19983591118a0eb8415b2f82046b0e2b805 100644
+index 434338d6d629e3326f1e8b8c9f18cafaa3827675..76b8f4b6aea337e4ca407478f8cab58eb3844382 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/gecko/GeckoProvider.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/gecko/GeckoProvider.kt
 @@ -18,8 +18,12 @@ import mozilla.components.lib.crash.handler.CrashHandlerService
@@ -382,7 +382,7 @@ index c1ccddf9a01118f5f1b4539fd85f1521908e55aa..244eb19983591118a0eb8415b2f82046
  
          geckoRuntime.autocompleteStorageDelegate =
              GeckoAutocompleteStorageDelegate(
-@@ -109,6 +114,7 @@ object GeckoProvider {
+@@ -110,6 +115,7 @@ object GeckoProvider {
                  .experimentDelegate(NimbusExperimentDelegate())
                  .contentBlocking(
                      policy.toContentBlockingSetting(
@@ -390,7 +390,7 @@ index c1ccddf9a01118f5f1b4539fd85f1521908e55aa..244eb19983591118a0eb8415b2f82046
                          queryParameterStripping = false,
                          queryParameterStrippingPrivateBrowsing = false,
                          queryParameterStrippingAllowList = "",
-@@ -124,7 +130,7 @@ object GeckoProvider {
+@@ -125,7 +131,7 @@ object GeckoProvider {
                          safeBrowsingRealTimeSimulationCacheTTLSec = 300,
                          safeBrowsingRealTimeSimulationNegativeCacheEnabled = false,
                          safeBrowsingRealTimeSimulationNegativeCacheTTLSec = 300,
@@ -423,10 +423,10 @@ index da844a25147f713c8c3358df64515604667828b4..f82d04dc64687c7f3fd0eb834b0bfdfa
          }
  
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/onboarding/OnboardingFragment.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/onboarding/OnboardingFragment.kt
-index 998824ba25f816d0163ff6393bc9fd35df08c280..f4a4367c19dd02a3984fa8c88dedf86c60818a09 100644
+index 593b9edb0652d2e6960566308f62c3a7eb110a93..421de1c684a2881ac2be3b90f6666c43a90ef9a7 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/onboarding/OnboardingFragment.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/onboarding/OnboardingFragment.kt
-@@ -28,7 +28,6 @@ import mozilla.components.service.nimbus.messaging.use
+@@ -32,7 +32,6 @@ import mozilla.components.service.nimbus.messaging.use
  import mozilla.components.support.base.feature.ViewBoundFeatureWrapper
  import mozilla.components.support.base.log.logger.Logger
  import mozilla.components.support.utils.Browsers
@@ -434,7 +434,7 @@ index 998824ba25f816d0163ff6393bc9fd35df08c280..f4a4367c19dd02a3984fa8c88dedf86c
  import org.mozilla.fenix.R
  import org.mozilla.fenix.components.accounts.FenixFxAEntryPoint
  import org.mozilla.fenix.components.appstate.AppAction
-@@ -320,11 +319,6 @@ class OnboardingFragment : Fragment() {
+@@ -356,11 +355,6 @@ class OnboardingFragment : Fragment() {
              )
          }
  
@@ -446,7 +446,7 @@ index 998824ba25f816d0163ff6393bc9fd35df08c280..f4a4367c19dd02a3984fa8c88dedf86c
          rtamoAttributionHandler.handleReferrer(InstallReferrerHandlingService.response)
  
          // The marketing telemetry may be enabled after finishing onboarding.
-@@ -351,7 +345,7 @@ class OnboardingFragment : Fragment() {
+@@ -389,7 +383,7 @@ class OnboardingFragment : Fragment() {
  
          val settings = requireComponents.settings
  
@@ -456,10 +456,10 @@ index 998824ba25f816d0163ff6393bc9fd35df08c280..f4a4367c19dd02a3984fa8c88dedf86c
              logger = logger,
              analytics = requireComponents.analytics,
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/onboarding/view/OnboardingScreen.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/onboarding/view/OnboardingScreen.kt
-index 32524db8f9f235813aa1bdbfe4d74a823e34d5e2..7ea62b8db385323c3f31e0391d6dfbadacd89c00 100644
+index 53f12449d7a157694cbd758cccdfe3310919c256..98a873d7e5c280f204490a4f6565541b712a659a 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/onboarding/view/OnboardingScreen.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/onboarding/view/OnboardingScreen.kt
-@@ -662,7 +662,7 @@ private fun touPageUIData() =
+@@ -618,7 +618,7 @@ private fun touPageUIData() =
                  lineTwoText = stringResource(id = R.string.nova_onboarding_tou_body_line_2),
                  lineTwoLinkText = stringResource(id = R.string.nova_onboarding_tou_body_line_2_link_text),
                  lineTwoLinkUrl = "URL",
@@ -469,10 +469,10 @@ index 32524db8f9f235813aa1bdbfe4d74a823e34d5e2..7ea62b8db385323c3f31e0391d6dfbad
              ),
          imageRes = R.drawable.nova_onboarding_tou,
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/onboarding/view/TermsOfServiceOnboardingPage.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/onboarding/view/TermsOfServiceOnboardingPage.kt
-index 820ca8fc454b85e1cc71e3552b7bb5485f7b674a..696a6fe38fabe19aae55a37880359e2186f46611 100644
+index a5a8cef3e6065a28ed6d20bd1781addabba662ff..4216f9cce2272fc24eab4eb59a71243dd01adac7 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/onboarding/view/TermsOfServiceOnboardingPage.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/onboarding/view/TermsOfServiceOnboardingPage.kt
-@@ -271,7 +271,7 @@ private fun OnboardingPagePreview() {
+@@ -288,7 +288,7 @@ private fun OnboardingPagePreview() {
                              lineTwoText = stringResource(id = R.string.nova_onboarding_tou_body_line_2),
                              lineTwoLinkText = stringResource(id = R.string.nova_onboarding_tou_body_line_2_link_text),
                              lineTwoLinkUrl = "URL",
@@ -520,10 +520,10 @@ index d342ee0b2ada83a6d3c159676c9bafbe201cf125..a99b6005902cef51d3fd7f31fce5f3a6
      val itemToScrollTo: String? = null,
  ) : State
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/utils/Settings.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/utils/Settings.kt
-index 787e37cd3dce7d0c4d5153dd30fa1229ec19efd2..ef96fab6d52807bb1249bbcdd3918606e58fc6c6 100644
+index 0032f98bf07270b4b8b0f70385c6239fb5e901e3..29091b66e77350a2608cfc7b3276d44079f671a3 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/utils/Settings.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/utils/Settings.kt
-@@ -88,7 +88,6 @@ private const val AUTOPLAY_USER_SETTING = "AUTOPLAY_USER_SETTING"
+@@ -89,7 +89,6 @@ private const val AUTOPLAY_USER_SETTING = "AUTOPLAY_USER_SETTING"
   * @param packageManagerCompatHelper Helper for accessing [android.content.pm.PackageManager] methods.
   * @param isBenchmarkBuild Boolean that will be true only when the app is built for Baseline Profile or Macrobenchmark.
   * @param currentTimeMillis provider for the current time in milliseconds, injectable for testing.
@@ -531,7 +531,7 @@ index 787e37cd3dce7d0c4d5153dd30fa1229ec19efd2..ef96fab6d52807bb1249bbcdd3918606
   */
  @Suppress("LargeClass", "TooManyFunctions")
  class Settings(
-@@ -97,7 +96,6 @@ class Settings(
+@@ -98,7 +97,6 @@ class Settings(
      private val packageManagerCompatHelper: PackageManagerCompatHelper = appContext.packageManagerCompatHelper,
      private val isBenchmarkBuild: Boolean = BuildConfig.IS_BENCHMARK_BUILD,
      private val currentTimeMillis: () -> Long = { System.currentTimeMillis() },
@@ -539,7 +539,7 @@ index 787e37cd3dce7d0c4d5153dd30fa1229ec19efd2..ef96fab6d52807bb1249bbcdd3918606
  ) : PreferencesHolder {
      companion object {
          const val FENIX_PREFERENCES = "fenix_preferences"
-@@ -176,7 +174,7 @@ class Settings(
+@@ -177,7 +175,7 @@ class Settings(
      private val logger = Logger("Settings")
  
      val isCrashReportingEnabled: Boolean
@@ -548,7 +548,7 @@ index 787e37cd3dce7d0c4d5153dd30fa1229ec19efd2..ef96fab6d52807bb1249bbcdd3918606
  
      override val preferences: SharedPreferences = appContext.getSharedPreferences(FENIX_PREFERENCES, MODE_PRIVATE)
  
-@@ -200,7 +198,7 @@ class Settings(
+@@ -201,7 +199,7 @@ class Settings(
          lazyFeatureFlagBooleanPreference(
              appContext.getPreferenceKey(R.string.pref_key_pocket_homescreen_recommendations),
              featureFlag = ContentRecommendationsFeatureHelper.isContentRecommendationsFeatureEnabled(appContext),
@@ -557,7 +557,7 @@ index 787e37cd3dce7d0c4d5153dd30fa1229ec19efd2..ef96fab6d52807bb1249bbcdd3918606
          )
  
      /** Indicates what simple toolbar shortcut key is currently selected. */
-@@ -242,7 +240,7 @@ class Settings(
+@@ -243,7 +241,7 @@ class Settings(
      val showPocketSponsoredStories by
          lazyFeatureFlagBooleanPreference(
              key = appContext.getPreferenceKey(R.string.pref_key_pocket_sponsored_stories),
@@ -566,7 +566,7 @@ index 787e37cd3dce7d0c4d5153dd30fa1229ec19efd2..ef96fab6d52807bb1249bbcdd3918606
              featureFlag = ContentRecommendationsFeatureHelper.isPocketSponsoredStoriesFeatureEnabled(appContext),
          )
  
-@@ -692,7 +690,7 @@ class Settings(
+@@ -703,7 +701,7 @@ class Settings(
      var crashReportChoice by
          stringPreference(
              appContext.getPreferenceKey(R.string.pref_key_crash_reporting_choice),
@@ -575,7 +575,7 @@ index 787e37cd3dce7d0c4d5153dd30fa1229ec19efd2..ef96fab6d52807bb1249bbcdd3918606
          )
  
      val isRemoteDebuggingEnabled by
-@@ -704,7 +702,7 @@ class Settings(
+@@ -715,7 +713,7 @@ class Settings(
      var isTelemetryEnabled by
          booleanPreference(
              appContext.getPreferenceKey(R.string.pref_key_telemetry),
@@ -584,7 +584,7 @@ index 787e37cd3dce7d0c4d5153dd30fa1229ec19efd2..ef96fab6d52807bb1249bbcdd3918606
          )
  
      var isMarketingTelemetryEnabled by
-@@ -2395,7 +2393,7 @@ class Settings(
+@@ -2420,7 +2418,7 @@ class Settings(
      var showContileFeature by
          booleanPreference(
              key = appContext.getPreferenceKey(R.string.pref_key_enable_contile),
@@ -919,7 +919,7 @@ index 2ba6927b9b0ceeb6f2dd3269353979126475ef9b..4c5e152d19be28518ef5f66131a36387
  
          nimbusSdk.isTelemetryIdReset = false
 diff --git a/mobile/android/fenix/app/src/test/java/org/mozilla/fenix/utils/SettingsTest.kt b/mobile/android/fenix/app/src/test/java/org/mozilla/fenix/utils/SettingsTest.kt
-index c762698673b640dc294c511431dcd9e3ed868f45..f01ed3b70c366ca735af3997cdc10ccd31704326 100644
+index ce35c3feac8635ca3be26d9fd2846a7bd1c552db..3d980f6e58ace25aef906881ebf03954ce8b83fa 100644
 --- a/mobile/android/fenix/app/src/test/java/org/mozilla/fenix/utils/SettingsTest.kt
 +++ b/mobile/android/fenix/app/src/test/java/org/mozilla/fenix/utils/SettingsTest.kt
 @@ -187,7 +187,18 @@ class SettingsTest {

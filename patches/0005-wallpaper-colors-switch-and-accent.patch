@@ -206,10 +206,10 @@ index 5768ca8036228e54997a9a12b903068d7ce09297..0b089b758bb9ccaa1a1fa0f4e4db8c97
      override val downloadEstimator: DownloadEstimator by lazy { components.core.downloadEstimator }
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/embermine/EmbermineAccent.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/embermine/EmbermineAccent.kt
 new file mode 100644
-index 0000000000000000000000000000000000000000..15e0b2cbf1a0331d33c66b82752c9f79ec0e5880
+index 0000000000000000000000000000000000000000..b80076507e964f13443e7d964c42d4e1594d63c4
 --- /dev/null
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/embermine/EmbermineAccent.kt
-@@ -0,0 +1,61 @@
+@@ -0,0 +1,63 @@
 +/* This Source Code Form is subject to the terms of the Mozilla Public
 + * License, v. 2.0. If a copy of the MPL was not distributed with this
 + * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
@@ -225,7 +225,6 @@ index 0000000000000000000000000000000000000000..15e0b2cbf1a0331d33c66b82752c9f79
 +import mozilla.components.compose.base.theme.AcornGradientScheme
 +import mozilla.components.compose.base.theme.Theme
 +import org.mozilla.fenix.R
-+import org.mozilla.fenix.browser.browsingmode.BrowsingMode
 +import org.mozilla.fenix.ext.components
 +
 +/**
@@ -244,9 +243,9 @@ index 0000000000000000000000000000000000000000..15e0b2cbf1a0331d33c66b82752c9f79
 +        return EmbermineAccentScheme.gradients(base, dynamic)
 +    }
 +
-+    fun applyViewOverlay(activity: Activity, mode: BrowsingMode) {
++    fun applyViewOverlay(activity: Activity, theme: Theme) {
 +        val switchOn = activity.components.settings.isEmbermineWallpaperColorsEnabled
-+        if (isViewAccentEnabled(Build.VERSION.SDK_INT, switchOn, mode.isPrivate)) {
++        if (isViewAccentEnabled(Build.VERSION.SDK_INT, switchOn, theme)) {
 +            activity.theme.applyStyle(R.style.EmbermineAccentOverlay, true)
 +        }
 +    }
@@ -257,6 +256,9 @@ index 0000000000000000000000000000000000000000..15e0b2cbf1a0331d33c66b82752c9f79
 +            switchOn = context.components.settings.isEmbermineWallpaperColorsEnabled,
 +            isPrivate = context.components.appStore.state.mode.isPrivate,
 +        )
++
++    fun isViewAccentEnabled(sdkInt: Int, switchOn: Boolean, theme: Theme): Boolean =
++        isViewAccentEnabled(sdkInt, switchOn, isPrivate = theme == Theme.Private)
 +
 +    fun isViewAccentEnabled(sdkInt: Int, switchOn: Boolean, isPrivate: Boolean): Boolean =
 +        sdkInt >= Build.VERSION_CODES.S && switchOn && !isPrivate
@@ -702,16 +704,17 @@ index 0000000000000000000000000000000000000000..4ca459223d9735877d58ac10565b7d2a
 +}
 diff --git a/mobile/android/fenix/app/src/test/java/org/mozilla/fenix/embermine/EmbermineViewAccentTest.kt b/mobile/android/fenix/app/src/test/java/org/mozilla/fenix/embermine/EmbermineViewAccentTest.kt
 new file mode 100644
-index 0000000000000000000000000000000000000000..331ce9f2a19fe218dab6ce00f5dac1622ad51cf6
+index 0000000000000000000000000000000000000000..7264ea0a23dce3a1fb8235b3a275cb529013588e
 --- /dev/null
 +++ b/mobile/android/fenix/app/src/test/java/org/mozilla/fenix/embermine/EmbermineViewAccentTest.kt
-@@ -0,0 +1,29 @@
+@@ -0,0 +1,38 @@
 +/* This Source Code Form is subject to the terms of the Mozilla Public
 + * License, v. 2.0. If a copy of the MPL was not distributed with this
 + * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 +
 +package org.mozilla.fenix.embermine
 +
++import mozilla.components.compose.base.theme.Theme
 +import org.junit.Assert.assertFalse
 +import org.junit.Assert.assertTrue
 +import org.junit.Test
@@ -733,5 +736,13 @@ index 0000000000000000000000000000000000000000..331ce9f2a19fe218dab6ce00f5dac162
 +    @Test
 +    fun `private mode keeps the Firefox accent`() {
 +        assertFalse(EmbermineAccent.isViewAccentEnabled(sdkInt = 34, switchOn = true, isPrivate = true))
++    }
++
++    @Test
++    fun `view accent follows non-private Theme values`() {
++        assertTrue(EmbermineAccent.isViewAccentEnabled(sdkInt = 34, switchOn = true, theme = Theme.Light))
++        assertTrue(EmbermineAccent.isViewAccentEnabled(sdkInt = 34, switchOn = true, theme = Theme.Dark))
++        assertTrue(EmbermineAccent.isViewAccentEnabled(sdkInt = 34, switchOn = true, theme = Theme.Oled))
++        assertFalse(EmbermineAccent.isViewAccentEnabled(sdkInt = 34, switchOn = true, theme = Theme.Private))
 +    }
 +}

@@ -50,9 +50,47 @@ t0=$(date +%s)
 ./mach build pre-export export
 echo "configure+export took $(($(date +%s) - t0))s"
 
-java_home=""
-for d in "$HOME"/.mozbuild/jdk/jdk-17*; do java_home="$d"; done
-[ -d "$java_home" ] || { echo "error: no JDK 17 under ~/.mozbuild/jdk" >&2; exit 1; }
+# Use the exact JDK that `./mach configure` selected in config.status(.json):
+# `~/.mozbuild` is cached across runner builds, so obsolete JDKs (e.g. JDK 17)
+# can coexist with the current version (e.g. JDK 25 for Firefox 162+).
+java_home="$(
+  python3 - obj-embermine <<'PY'
+import ast
+import json
+import pathlib
+import sys
+
+objdir = pathlib.Path(sys.argv[1])
+java_bin = None
+
+status_json = objdir / "config.status.json"
+if status_json.is_file():
+    data = json.loads(status_json.read_text(encoding="utf-8"))
+    java_bin = data.get("substs", {}).get("JAVA")
+
+if not java_bin:
+    status_py = objdir / "config.status"
+    if status_py.is_file():
+        tree = ast.parse(status_py.read_text(encoding="utf-8"))
+        for node in tree.body:
+            if isinstance(node, ast.Assign) and any(
+                isinstance(t, ast.Name) and t.id == "substs" for t in node.targets
+            ):
+                java_bin = dict(ast.literal_eval(node.value)).get("JAVA")
+                break
+
+if not java_bin:
+    raise SystemExit(f"error: JAVA not found in {objdir}/config.status(.json)")
+
+p = pathlib.Path(java_bin)
+if not (p.parent.name == "bin" and (p.parent / "javac").exists()):
+    p = p.resolve()
+if p.parent.name != "bin" or not (p.parent / "javac").exists():
+    raise SystemExit(f"error: configured JAVA {java_bin!r} is not inside a JDK bin/ with javac")
+print(p.parent.parent)
+PY
+)"
+[ -d "$java_home" ] || { echo "error: resolved JAVA_HOME is not a directory: $java_home" >&2; exit 1; }
 android_home="$HOME/.mozbuild/android-sdk-linux"
 [ -d "$android_home" ] || { echo "error: no Android SDK at $android_home" >&2; exit 1; }
 
